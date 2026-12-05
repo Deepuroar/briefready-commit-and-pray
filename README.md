@@ -5,7 +5,7 @@ Paste a vague client request and get an editable draft project brief. BriefReady
 **CodeAstra India 2026, Round 2 (The Build)** | Team **Commit and Pray** | Dronacharya College of Engineering
 
 - **Live demo:**  https://deepuroar.github.io/briefready-commit-and-pray/
-- **Source code:** https://github.com/Deepuroar/briefready
+- **Source code:** https://github.com/Deepuroar/briefready-commit-and-pray/
 
 ## The problem
 
