@@ -927,7 +927,7 @@ function getApiBase(){
     if(saved!==null&&saved!=="")return saved.replace(/\/+$/,"");
   }catch(e){}
   if(location.protocol==="file:"||location.port==="5500"||location.port==="5501")return"http://127.0.0.1:5001";
-  if(/github\.io$/i.test(location.hostname))return"";
+  if(/github\.io$/i.test(location.hostname))return"https://briefready-commit-and-pray.onrender.com";
   return"";
 }
 
