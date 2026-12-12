@@ -5,365 +5,1683 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BriefReady: Clarity Before Commitment</title>
 <style>
-:root{--bg:#f3f5f9;--card:#fff;--ink:#0f1d36;--mut:#5b6678;--line:#dde3ee;--navy:#0f1d36;--teal:#1b8f7f;--tb:#dcf5ef;--amber:#b86e00;--ab:#fdebcc;--red:#c43d4b;--rb:#fde0e3;--sh:0 6px 22px rgba(15,29,54,.08);--onp:#fff}
-:root[data-theme="dark"]{--bg:#0b1322;--card:#142038;--ink:#e8edf7;--mut:#9aa6bb;--line:#26354f;--navy:#0a1326;--teal:#5fd9c4;--tb:#12373a;--amber:#f3b95a;--ab:#44330f;--red:#ff8e9a;--rb:#4a1f27;--sh:0 6px 22px rgba(0,0,0,.35);--onp:#06231e}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;transition:background .25s,color .25s}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+:root{
+  --bg:#f3f5f9;--card:#ffffff;--ink:#0f1d36;--mut:#5b6678;--line:#dde3ee;
+  --navy:#0f1d36;--navy2:#16294b;--teal:#1b8f7f;--teal2:#137366;--tb:#dcf5ef;
+  --amber:#b86e00;--ab:#fdebcc;--red:#c43d4b;--rb:#fde0e3;
+  --blue:#2563eb;--bb:#e0ecff;--sh:0 6px 22px rgba(15,29,54,.08);--onp:#ffffff
+}
+:root[data-theme="dark"]{
+  --bg:#0b1322;--card:#142038;--ink:#e8edf7;--mut:#9aa6bb;--line:#26354f;
+  --navy:#091224;--navy2:#11203b;--teal:#5fd9c4;--teal2:#43bfa9;--tb:#12373a;
+  --amber:#f3b95a;--ab:#44330f;--red:#ff8e9a;--rb:#4a1f27;
+  --blue:#7cb3ff;--bb:#16294a;--sh:0 6px 22px rgba(0,0,0,.35);--onp:#06231e
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;transition:background .25s,color .25s;overflow-x:hidden}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
 a{color:inherit;text-decoration:none}
-.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
-.navin{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
-.brand{font-weight:800;font-size:21px;letter-spacing:-.3px}.brand span{color:#5fd9c4}
-#links{display:flex;align-items:center;gap:6px}
-#links a{padding:8px 11px;border-radius:8px;color:#cfd8ea;font-weight:500;transition:.2s}#links a:hover{background:rgba(255,255,255,.1);color:#fff}
-.pill{display:inline-block;min-width:20px;text-align:center;background:#5fd9c4;color:#06231e;border-radius:10px;font-size:11px;font-weight:700;padding:0 6px}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.22)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:6px 0}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-mark{width:28px;height:28px;border-radius:8px;background:#5fd9c4;color:#06231e;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
+.brand span.ac{color:#5fd9c4}
+#links{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#links a{padding:7px 11px;border-radius:8px;color:#cfd8ea;font-weight:500;font-size:14px;transition:.2s;white-space:nowrap}
+#links a:hover,#links a.active{background:rgba(255,255,255,.12);color:#fff}
+#links a.active{box-shadow:inset 0 -2px 0 #5fd9c4}
+.nav-tools{display:flex;align-items:center;gap:8px;margin-left:4px}
+.pill{display:inline-block;min-width:20px;text-align:center;background:#5fd9c4;color:#06231e;border-radius:10px;font-size:11px;font-weight:700;padding:0 6px;margin-left:3px}
+.api-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#e6eefc;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.api-pill:hover{background:rgba(255,255,255,.16);transform:none;box-shadow:none}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa6bb;flex:none}
+.dot.on{background:#5fd9c4;box-shadow:0 0 0 3px rgba(95,217,196,.25)}
+.dot.off{background:#f3b95a}
+.dot.errd{background:#ff8e9a}
 #burger{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:20px;padding:4px 11px;border-radius:8px;cursor:pointer}
-.btn,button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 15px;font-weight:600;transition:transform .15s,box-shadow .15s,background .2s}
-.btn:hover,button:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--sh)}button:disabled{opacity:.6;cursor:wait}
+
+/* API Settings Drawer */
+.api-bar{background:var(--navy2);color:#e8edf7;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0;font-size:13px}
+.api-bar[hidden]{display:none}
+.api-bar-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.api-bar input{max-width:300px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 10px;border-radius:8px;font-size:13px}
+.api-bar input::placeholder{color:#9fb0cc}
+
+/* Buttons & Controls */
+.btn,button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 15px;font-weight:600;transition:transform .15s,box-shadow .15s,background .2s,border-color .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.25}
+.btn:hover,button:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--sh)}
+button:disabled{opacity:.65;cursor:not-allowed;transform:none!important}
 .p{background:var(--teal)!important;border-color:var(--teal)!important;color:var(--onp)!important}
-.o{background:transparent!important;border:1.5px solid rgba(255,255,255,.6)!important;color:#fff!important}
-.nav .g{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.d{color:var(--red)}.sm{padding:4px 10px;font-size:13px}
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#124e5c 100%);color:#fff;padding:78px 0 70px;text-align:center}
-.hero h1{font-size:clamp(36px,7vw,60px);margin:0;letter-spacing:-1.5px}.hero h1 span{color:#5fd9c4}
-.tag1{font-size:clamp(17px,3vw,22px);color:#8fe3d3;font-weight:600;margin:8px 0 14px}
-.hero p.l{max-width:640px;margin:0 auto 26px;color:#d5deee;font-size:17px}
-.hero .row{justify-content:center}.hero small{display:block;margin-top:20px;color:#9fb0cc}
+.p:hover:not(:disabled){background:var(--teal2)!important;border-color:var(--teal2)!important}
+.o{background:transparent!important;border:1.5px solid rgba(255,255,255,.65)!important;color:#fff!important}
+.sec{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme="dark"] .sec{background:var(--navy2);border-color:var(--line)}
+.nav .g{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);padding:6px 12px;font-size:13px}
+.d{color:var(--red)}.sm{padding:5px 11px;font-size:13px;border-radius:8px}
+
+/* Hero & Sections */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#124e5c 100%);color:#fff;padding:66px 0 60px;text-align:center}
+.hero h1{font-size:clamp(34px,6.5vw,56px);margin:0;letter-spacing:-1.4px}.hero h1 span{color:#5fd9c4}
+.tag1{font-size:clamp(16px,2.8vw,21px);color:#8fe3d3;font-weight:600;margin:8px 0 14px}
+.hero p.l{max-width:660px;margin:0 auto 24px;color:#d5deee;font-size:16.5px}
+.hero .row{justify-content:center}.hero small{display:block;margin-top:18px;color:#a9bbd6}
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px}
-section{padding:54px 0}section.alt{background:var(--card)}
-h2.t{font-size:clamp(24px,4vw,32px);margin:0 0 6px;letter-spacing:-.5px}.sub{color:var(--mut);margin:0 0 26px;max-width:640px}
+section{padding:48px 0}section.alt{background:var(--card)}
+h2.t{font-size:clamp(22px,3.6vw,30px);margin:0 0 6px;letter-spacing:-.4px}.sub{color:var(--mut);margin:0 0 22px;max-width:700px}
 h3{margin:0 0 4px;font-size:16px}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh);transition:transform .2s}
-section.alt .card{background:var(--bg)}.hv:hover{transform:translateY(-4px)}
-.ic{width:42px;height:42px;border-radius:11px;background:var(--tb);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:10px}
-.card p{margin:0;color:var(--mut);font-size:14px}
 h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
-textarea,input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;transition:border .2s}
+
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--sh);transition:transform .2s;min-width:0}
+section.alt .card{background:var(--bg)}.hv:hover{transform:translateY(-3px)}
+.ic{width:40px;height:40px;border-radius:11px;background:var(--tb);color:var(--teal);display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:10px}
+.card p{margin:0;color:var(--mut);font-size:14px}
+
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:border .2s;min-width:0}
 section.alt textarea,section.alt input[type=text],section.alt select{background:var(--card)}
 textarea:focus,input:focus,select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
-textarea{resize:vertical;min-height:130px}
-.hint{color:var(--mut);font-size:13px}.err{color:var(--red);font-weight:600}.cnt{margin-left:auto}.cnt.w{color:var(--red);font-weight:700}
-.spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;margin-right:7px;vertical-align:-2px}.ld .spin{display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.bar h4{margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.st{border-radius:12px;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;font-size:17px}
-.st.c{background:var(--tb);color:var(--teal)}.st.u{background:var(--ab);color:var(--amber)}.st.m{background:var(--rb);color:var(--red)}
-.orig{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--line);overflow-wrap:anywhere}
-mark{border-radius:4px;padding:0 2px;color:inherit}mark.c{background:var(--tb);outline:1px solid var(--teal)}mark.u{background:var(--ab);outline:1px solid var(--amber)}
+textarea{resize:vertical;min-height:130px;overflow-wrap:anywhere}
+.auto-ta{resize:none;min-height:38px;overflow:hidden;line-height:1.45;padding:7px 10px}
+.hint{color:var(--mut);font-size:13px}.cnt{margin-left:auto}.cnt.w{color:var(--red);font-weight:700}
+
+/* Input Guidance */
+.guide-box{background:var(--tb);border:1px solid rgba(27,143,127,.25);border-radius:11px;padding:11px 14px;margin-bottom:12px}
+:root[data-theme="dark"] .guide-box{border-color:rgba(95,217,196,.25)}
+.guide-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:6px}
+.guide-chips{display:flex;flex-wrap:wrap;gap:6px}
+.g-chip{font-size:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 10px;font-weight:500}
+
+/* Alerts & Loading */
+.alert{border-radius:10px;padding:10px 14px;font-size:13.5px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:12px;border:1px solid var(--line)}
+.alert[hidden]{display:none}
+.alert.info{background:var(--bb);color:var(--blue);border-color:rgba(37,99,235,.25)}
+.alert.ok{background:var(--tb);color:var(--teal);border-color:rgba(27,143,127,.3)}
+.alert.warn{background:var(--ab);color:var(--amber);border-color:rgba(184,110,0,.3)}
+.alert.errb{background:var(--rb);color:var(--red);border-color:rgba(196,61,75,.3)}
+.alert-close{background:none;border:none;color:inherit;padding:0 4px;font-size:16px;line-height:1;opacity:.75;box-shadow:none}
+.alert-close:hover{opacity:1;transform:none;box-shadow:none}
+
+.spin{display:none;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .65s linear infinite;flex:none}
+.ld .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.load-bar{height:4px;width:100%;background:var(--line);border-radius:4px;overflow:hidden;margin-top:12px}
+.load-bar[hidden]{display:none}
+.load-bar i{display:block;height:100%;width:38%;background:linear-gradient(90deg,var(--teal),#5fd9c4);border-radius:4px;animation:slide 1.1s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.bar h4{margin:0}
+
+/* Readiness Score Dashboard */
+.ready-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--sh)}
+.ready-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.gauge-wrap{position:relative;width:126px;height:126px;flex:none}
+.gauge-svg{width:126px;height:126px;transform:rotate(-90deg)}
+.gauge-bg{fill:none;stroke:var(--line);stroke-width:10}
+.gauge-fg{fill:none;stroke:var(--teal);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1),stroke .3s}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.gauge-pct{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.gauge-lbl{font-size:12px;color:var(--mut);font-weight:600;margin-top:2px}
+.ready-meta{flex:1;min-width:220px}
+.tier-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:6px}
+.tier-pill.high{background:var(--tb);color:var(--teal)}
+.tier-pill.mod{background:var(--ab);color:var(--amber)}
+.tier-pill.low{background:var(--rb);color:var(--red)}
+.ready-meta h3{font-size:20px;margin:0 0 4px}
+.ready-bars{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 24px}
+.r-row{display:flex;flex-direction:column;gap:5px}
+.r-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
+.r-score{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;white-space:nowrap}
+.r-track{height:9px;background:var(--line);border-radius:999px;overflow:hidden}
+.r-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),#5fd9c4);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.r-fill.mod{background:linear-gradient(90deg,var(--amber),#f3b95a)}
+.r-fill.low{background:linear-gradient(90deg,var(--red),#ff8e9a)}
+.r-note{font-size:12px;color:var(--mut)}
+
+/* KPI Stats & Analysis Results */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.st{border-radius:12px;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;font-size:16px;border:1px solid transparent}
+.st.c{background:var(--tb);color:var(--teal);border-color:rgba(27,143,127,.22)}
+.st.u{background:var(--ab);color:var(--amber);border-color:rgba(184,110,0,.22)}
+.st.m{background:var(--rb);color:var(--red);border-color:rgba(196,61,75,.22)}
+.st-num{font-size:22px;font-weight:800}
+
+.orig{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:13px;border:1px solid var(--line);overflow-wrap:anywhere;line-height:1.7}
+mark{border-radius:4px;padding:1px 3px;color:inherit}
+mark.c{background:var(--tb);outline:1px solid var(--teal)}
+mark.u{background:var(--ab);outline:1px solid var(--amber)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:start}
+
+/* Cleaner Classification Cards */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.col{border-radius:14px;padding:14px;border:1px solid var(--line);min-width:0;background:var(--card)}
-.col.c{border-top:5px solid var(--teal);background:linear-gradient(var(--tb),var(--card) 90px)}.col.u{border-top:5px solid var(--amber);background:linear-gradient(var(--ab),var(--card) 90px)}.col.m{border-top:5px solid var(--red);background:linear-gradient(var(--rb),var(--card) 90px)}
-.col ul{margin:0;padding:0;list-style:none}.col li{padding:9px 0;border-bottom:1px dashed var(--line);overflow-wrap:anywhere}.col li:last-child{border:0}
-.col q{display:block;color:var(--mut);font-style:italic;font-size:13px;margin:2px 0}.col small{display:block;color:var(--mut)}
-.col.c h4{color:var(--teal)}.col.u h4{color:var(--amber)}.col.m h4{color:var(--red)}
-.hd{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.hd:last-child{border:0}.hd small{display:block;color:var(--mut)}
-.tag{flex:none;font-size:11px;font-weight:700;border-radius:8px;padding:2px 8px;height:fit-content;white-space:nowrap}.tag.c{background:var(--tb);color:var(--teal)}.tag.u{background:var(--ab);color:var(--amber)}.tag.m{background:var(--rb);color:var(--red)}
-#brief{min-height:460px;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace}#email{min-height:260px}
-.it{display:flex;gap:6px;align-items:center;margin-bottom:6px}.it select{width:98px;flex:none;padding:9px 4px}.it input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--teal)}
-.it.done input[type=text]{text-decoration:line-through;color:var(--mut)}
-.q{border-left:4px solid var(--line);padding-left:6px}.q.HIGH{border-color:var(--red)}.q.MED{border-color:var(--amber)}.q.LOW{border-color:var(--teal)}
+.col{border-radius:14px;padding:16px;border:1px solid var(--line);min-width:0;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column}
+.col.c{border-top:5px solid var(--teal)}.col.u{border-top:5px solid var(--amber)}.col.m{border-top:5px solid var(--red)}
+.col-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.col-head h4{margin:0}
+.col-cnt{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.col.c .col-head h4{color:var(--teal)}.col.c .col-cnt{background:var(--tb);color:var(--teal)}
+.col.u .col-head h4{color:var(--amber)}.col.u .col-cnt{background:var(--ab);color:var(--amber)}
+.col.m .col-head h4{color:var(--red)}.col.m .col-cnt{background:var(--rb);color:var(--red)}
+.col ul{margin:0;padding:0;list-style:none}
+.col li{padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px;overflow-wrap:anywhere}
+.col li:last-child{margin-bottom:0}
+.ev-quote{display:block;color:var(--ink);background:var(--card);border-left:3px solid var(--teal);padding:4px 8px;border-radius:0 6px 6px 0;font-size:13px;margin:6px 0 4px;overflow-wrap:anywhere}
+.col.u .ev-quote{border-left-color:var(--amber)}
+.col small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
+
+.hd{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);align-items:flex-start}.hd:last-child{border:0}.hd small{display:block;color:var(--mut)}
+.tag{flex:none;font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px;height:fit-content;white-space:nowrap}
+.tag.c{background:var(--tb);color:var(--teal)}.tag.u{background:var(--ab);color:var(--amber)}.tag.m{background:var(--rb);color:var(--red)}
+
+#brief{min-height:420px;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace}#email{min-height:240px}
+
+/* Checklist & Questions with Priority Badges */
+.it{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;padding:8px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.it input[type=checkbox]{width:20px;height:20px;margin-top:8px;flex:none;accent-color:var(--teal);cursor:pointer}
+.it.done textarea{text-decoration:line-through;color:var(--mut)}
+.q{border-left:4px solid var(--line)}
+.q.HIGH{border-left-color:var(--red)}.q.MED{border-left-color:var(--amber)}.q.LOW{border-left-color:var(--teal)}
+.q-meta{display:flex;flex-direction:column;gap:4px;flex:none;width:106px}
+.prio-badge{display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.prio-badge.HIGH{background:var(--rb);color:var(--red)}
+.prio-badge.MED{background:var(--ab);color:var(--amber)}
+.prio-badge.LOW{background:var(--tb);color:var(--teal)}
+.q-meta select{padding:4px 6px;font-size:12px;border-radius:7px}
 .prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 12px}.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .4s}
 .pr{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.hist .card{display:flex;flex-direction:column;gap:6px}.hist b{overflow-wrap:anywhere}
+
+/* Export Hub */
+.export-card{background:linear-gradient(135deg,rgba(27,143,127,.08),rgba(15,29,54,.04));border:1px solid rgba(27,143,127,.3);border-radius:14px;padding:18px;margin-top:16px}
+.export-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.export-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.export-controls select{width:auto;min-width:190px}
+
+/* Comparison Section */
+.cmp-delta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0;box-shadow:var(--sh)}
+.cmp-scores{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:18px;font-weight:700}
+.delta-badge{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800}
+.delta-badge.up{background:var(--tb);color:var(--teal)}
+.delta-badge.down{background:var(--rb);color:var(--red)}
+.delta-badge.flat{background:var(--bb);color:var(--blue)}
+.cmp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cmp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh);min-width:0}
+.cmp-card.added{border-top:4px solid var(--teal)}
+.cmp-card.resolved{border-top:4px solid #16a34a}
+.cmp-card.unchanged{border-top:4px solid var(--blue)}
+.cmp-card.missing{border-top:4px solid var(--red)}
+.cmp-card ul{margin:0;padding:0;list-style:none}
+.cmp-card li{padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);margin-bottom:7px;font-size:13.5px;overflow-wrap:anywhere}
+.cmp-card li:last-child{margin-bottom:0}
+
+/* History & Footer */
+.hist{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.hist .card{display:flex;flex-direction:column;gap:6px}.hist b{overflow-wrap:anywhere}
 .empty{text-align:center;color:var(--mut);padding:26px}
+.engine-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--bb);color:var(--blue)}
+.engine-badge.fb{background:var(--ab);color:var(--amber)}
+
 footer{background:var(--navy);color:#9fb0cc;text-align:center;padding:26px 18px;font-size:14px}
-#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy);color:#fff;border:1px solid #5fd9c4;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--navy);color:#fff;border:1px solid #5fd9c4;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #printArea{display:none}
-@media print{body>*:not(#printArea){display:none!important}#printArea{display:block;color:#000;background:#fff}#printArea pre{white-space:pre-wrap;font:12pt/1.5 Georgia,serif}}
-@media(max-width:860px){#burger{display:block}#links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px 18px 16px}#links.open{display:flex}
-.g3,.g4,.two,.cols{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.stats{gap:6px}.st{flex-direction:column;font-size:14px}.hero{padding:54px 0}section{padding:38px 0}}
-@media(max-width:480px){.g4{grid-template-columns:1fr}.it{flex-wrap:wrap}}
+@media print{
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block;color:#0f1d36;background:#fff;padding:18px;font:11pt/1.5 "Segoe UI",Arial,sans-serif}
+  #printArea h1{font-size:18pt;margin:0 0 4px;color:#0f1d36}
+  #printArea .p-sub{color:#5b6678;font-size:10pt;margin-bottom:14px;border-bottom:2px solid #1b8f7f;padding-bottom:8px}
+  #printArea pre{white-space:pre-wrap;font:10.5pt/1.55 ui-monospace,Consolas,monospace;margin:0;overflow-wrap:anywhere}
+}
+
+@media(max-width:920px){
+  #burger{display:inline-flex}
+  #links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:stretch;padding:10px 18px 16px;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 12px 24px rgba(0,0,0,.25)}
+  #links.open{display:flex}
+  .nav-tools{margin-left:0;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);justify-content:space-between}
+  .g3,.g4,.two,.cols,.ready-bars,.cmp-grid{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .cmp-stats{grid-template-columns:1fr 1fr}
+  .stats{gap:8px}
+  .hero{padding:48px 0}
+  section{padding:36px 0}
+}
+@media(max-width:540px){
+  .g4,.stats,.cmp-stats{grid-template-columns:1fr}
+  .it{flex-wrap:wrap}
+  .q-meta{flex-direction:row;align-items:center;width:100%}
+  .export-controls select{width:100%}
+  .ready-top{justify-content:center;text-align:center}
+}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#home">Brief<span>Ready</span></a>
-<button id="burger" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
-<nav id="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#analyse">Analyse</a><a href="#history">History <span class="pill" id="hc">0</span></a><button class="g" id="theme">Dark mode</button></nav></div></header>
+<header class="nav">
+  <div class="wrap navin">
+    <a class="brand" href="#home"><span class="brand-mark">B</span><span>Brief<span class="ac">Ready</span></span></a>
+    <button id="burger" aria-label="Toggle navigation menu" aria-expanded="false">&#9776;</button>
+    <nav id="links" aria-label="Primary navigation">
+      <a href="#home" class="nav-link active" data-nav="home">Overview</a>
+      <a href="#analyse" class="nav-link" data-nav="analyse">Analysis</a>
+      <a href="#compare" class="nav-link" data-nav="compare">Compare</a>
+      <a href="#readiness" class="nav-link" data-nav="readiness">Readiness</a>
+      <a href="#history" class="nav-link" data-nav="history">History <span class="pill" id="hc">0</span></a>
+      <div class="nav-tools">
+        <button type="button" class="api-pill" id="apiPill" title="Flask backend connection settings">
+          <span class="dot" id="apiDot"></span>
+          <span id="apiTxt">Checking API…</span>
+        </button>
+        <button type="button" class="g" id="theme">Dark mode</button>
+      </div>
+    </nav>
+  </div>
+  <div class="api-bar" id="apiBar" hidden>
+    <div class="wrap api-bar-in">
+      <span><strong>Flask Backend URL:</strong></span>
+      <input type="text" id="apiUrlInput" placeholder="e.g. http://127.0.0.1:5001 (blank = same origin)" aria-label="Flask backend URL">
+      <button type="button" class="sm p" id="apiSaveBtn">Save &amp; Test</button>
+      <button type="button" class="sm g" id="apiResetBtn">Auto</button>
+      <span id="apiDetail" style="color:#9fb0cc">Uses Flask AI endpoints when reachable; falls back to browser rules automatically.</span>
+    </div>
+  </div>
+</header>
 
-<section class="hero" id="home" style="padding-bottom:70px"><div class="wrap">
-<h1>Brief<span>Ready</span></h1><div class="tag1">Clarity Before Commitment</div>
-<p class="l">Paste a vague client request and BriefReady separates what is confirmed from what is unclear or missing, quotes the client&rsquo;s own words as evidence, and drafts a brief, a checklist and the questions to ask before you start.</p>
-<div class="row"><button class="btn p" id="start">Start Analysing</button><button class="btn o" id="demo">Try Demo</button></div>
-<small>Rule-based analysis that runs entirely in your browser. No AI model, no server, nothing leaves your device.</small></div></section>
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>Brief<span>Ready</span></h1>
+    <div class="tag1">Clarity Before Commitment</div>
+    <p class="l">Paste a vague client request and BriefReady separates what is confirmed from what is unclear or missing, calculates a weighted Project Readiness Score, compares revised requests, and exports structured PDF &amp; DOCX briefs.</p>
+    <div class="row">
+      <button type="button" class="btn p" id="start">Start Analysing</button>
+      <button type="button" class="btn o" id="demo">Try Demo</button>
+      <a class="btn o" href="#compare">Compare Requests</a>
+    </div>
+    <small>Round 3 Platform &middot; Connects to Flask AI &amp; Export APIs with built-in offline rule-based fallback.</small>
+  </div>
+</section>
 
-<section id="how" class="alt"><div class="wrap"><h2 class="t">How BriefReady works</h2><p class="sub">Four steps from a confusing message to a confident start.</p>
-<div class="g4">
-<div class="card hv"><div class="ic">1</div><h3>Paste the request</h3><p>Drop in the WhatsApp message, email or chat exactly as the client wrote it.</p></div>
-<div class="card hv"><div class="ic">2</div><h3>Analyse</h3><p>Rules sort every phrase into confirmed, unclear or missing, with the original words as proof.</p></div>
-<div class="card hv"><div class="ic">3</div><h3>Review and edit</h3><p>Adjust the brief, checklist and questions so they match your project.</p></div>
-<div class="card hv"><div class="ic">4</div><h3>Clarify and save</h3><p>Send a clarification email, export a PDF, and keep the project in your history.</p></div></div></div></section>
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2 class="t">How BriefReady works</h2>
+    <p class="sub">Four steps from an ambiguous client message to a scored, comparison-ready brief.</p>
+    <div class="g4">
+      <div class="card hv"><div class="ic">1</div><h3>Paste the request</h3><p>Drop in the WhatsApp message, email or chat using the built-in clarity checklist.</p></div>
+      <div class="card hv"><div class="ic">2</div><h3>Analyse &amp; score</h3><p>Flask AI (or local rule fallback) classifies requirements and calculates the 6-category Readiness Score.</p></div>
+      <div class="card hv"><div class="ic">3</div><h3>Compare revisions</h3><p>Compare the original request against the client&rsquo;s follow-up to see what was added or resolved.</p></div>
+      <div class="card hv"><div class="ic">4</div><h3>Export &amp; clarify</h3><p>Download PDF or DOCX reports for your brief, checklist and questions, or send a clarification email.</p></div>
+    </div>
+  </div>
+</section>
 
-<section id="features"><div class="wrap"><h2 class="t">Key features</h2><p class="sub">Everything you need to remove guesswork before commitment.</p>
-<div class="g3">
-<div class="card hv"><div class="ic">&#10003;</div><h3>Evidence-based analysis</h3><p>Nothing is marked confirmed unless the client&rsquo;s exact words are found in the request.</p></div>
-<div class="card hv"><div class="ic">?</div><h3>Vague wording detector</h3><p>Flags words like &ldquo;modern&rdquo;, &ldquo;soon&rdquo; and &ldquo;some features&rdquo; that hide different meanings.</p></div>
-<div class="card hv"><div class="ic">!</div><h3>Missing information</h3><p>Lists budget, deadline, pages, content and other details that were never mentioned.</p></div>
-<div class="card hv"><div class="ic">&#9998;</div><h3>Editable project brief</h3><p>Ten-section brief you can edit, copy, save and export as PDF.</p></div>
-<div class="card hv"><div class="ic">&#9745;</div><h3>Checklist and questions</h3><p>Interactive deliverables checklist and prioritised HIGH, MEDIUM, LOW questions.</p></div>
-<div class="card hv"><div class="ic">&#9993;</div><h3>Email and history</h3><p>Generate a professional clarification email and save projects locally.</p></div></div></div></section>
+<section id="features">
+  <div class="wrap">
+    <h2 class="t">Round 3 capabilities</h2>
+    <p class="sub">Everything needed to remove guesswork before committing to scope.</p>
+    <div class="g3">
+      <div class="card hv"><div class="ic">&#10003;</div><h3>Evidence-verified analysis</h3><p>Confirmed items always quote the client&rsquo;s exact phrase. Unstated details stay flagged as Missing.</p></div>
+      <div class="card hv"><div class="ic">%</div><h3>Readiness Score dashboard</h3><p>Weighted 100-point score across Scope, Features, Timeline &amp; Budget, Audience, Content, and Hosting.</p></div>
+      <div class="card hv"><div class="ic">&#8644;</div><h3>Request comparison</h3><p>Track Added, Resolved, Unchanged, and Still Missing requirements between message revisions.</p></div>
+      <div class="card hv"><div class="ic">&#9998;</div><h3>Editable brief &amp; checklist</h3><p>Ten-section project brief and interactive deliverables checklist with live progress tracking.</p></div>
+      <div class="card hv"><div class="ic">!</div><h3>Prioritised client questions</h3><p>Wrapping, editable questions tagged with HIGH, MEDIUM, or LOW priority badges.</p></div>
+      <div class="card hv"><div class="ic">&#8681;</div><h3>PDF &amp; DOCX export</h3><p>Download formatted PDF or Word (.docx) documents for the full report, brief, checklist, or questions.</p></div>
+    </div>
+  </div>
+</section>
 
-<section id="analyse" class="alt"><div class="wrap"><h2 class="t">Analyse a client request</h2><p class="sub">Paste the request below, or start from an example.</p>
-<div class="card"><label for="inp"><h4>Client request</h4></label>
-<textarea id="inp" maxlength="5000" placeholder="Paste a WhatsApp message, email or chat from a client…"></textarea>
-<div class="row"><button class="btn p" id="go"><span class="spin"></span><span id="gol">Analyse Request</span></button><button class="btn" id="clr">Clear</button><span class="hint cnt" id="cnt">0 / 5000</span></div>
-<div class="row"><span class="hint">Try an example:</span><button class="sm" data-ex="0">Website</button><button class="sm" data-ex="1">Mobile app</button><button class="sm" data-ex="2">Logo design</button></div>
-<div id="msg" class="hint" style="margin-top:8px" role="alert"></div></div></div></section>
+<section id="analyse" class="alt">
+  <div class="wrap">
+    <h2 class="t">Analyse a client request</h2>
+    <p class="sub">Paste a client message below or pick an example to inspect requirements, readiness, and gaps.</p>
+    <div class="card">
+      <div class="guide-box">
+        <div class="guide-title">Input guidance &mdash; strong requests usually mention:</div>
+        <div class="guide-chips">
+          <span class="g-chip">Deliverable (website, app, logo)</span>
+          <span class="g-chip">Pages / screens count</span>
+          <span class="g-chip">Key features (login, payments)</span>
+          <span class="g-chip">Exact deadline</span>
+          <span class="g-chip">Budget amount</span>
+          <span class="g-chip">Who provides content &amp; assets</span>
+        </div>
+      </div>
+      <label for="inp"><h4>Client request</h4></label>
+      <textarea id="inp" maxlength="5000" placeholder="Example: Hi, I need a 5-page business website with contact form and booking. Budget is ₹40,000, needed by 25 January. I will share logo and photos."></textarea>
+      <div class="row">
+        <button type="button" class="btn p" id="go"><span class="spin"></span><span id="gol">Analyse Request</span></button>
+        <button type="button" class="btn" id="clr">Clear</button>
+        <span class="hint cnt" id="cnt">0 words &middot; 0 / 5000 chars</span>
+      </div>
+      <div class="load-bar" id="analyzeLoader" hidden aria-hidden="true"><i></i></div>
+      <div class="row">
+        <span class="hint">Try an example:</span>
+        <button type="button" class="sm" data-ex="0">Website (vague)</button>
+        <button type="button" class="sm" data-ex="1">Mobile app</button>
+        <button type="button" class="sm" data-ex="2">Logo design</button>
+      </div>
+      <div id="msg" class="alert errb" hidden role="alert">
+        <span id="msgTxt"></span>
+        <button type="button" class="alert-close" data-close="msg" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="res" hidden><div class="wrap">
-<div class="bar"><h2 class="t" style="margin:0">Requirement analysis</h2><div class="row" style="margin:0"><button class="btn p" id="saveP">Save project</button><button class="btn" id="cpAll">Copy full report</button></div></div>
-<div class="stats"><div class="st c"><span>Confirmed</span><span id="nc">0</span></div><div class="st u"><span>Unclear</span><span id="nu">0</span></div><div class="st m"><span>Missing</span><span id="nm">0</span></div></div>
-<div class="two"><div class="card"><h4>Original request, marked</h4><div id="orig" class="orig"></div>
-<p class="hint" style="margin:8px 0 0"><mark class="c">Confirmed</mark> = stated by the client &middot; <mark class="u">Unclear</mark> = vague wording &middot; Missing items have no matching phrase, so nothing is assumed.</p></div>
-<div class="card"><h4>How each sentence was heard</h4><div id="heard"></div></div></div>
-<div class="cols" id="cols"></div>
+<section id="readiness">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h2 class="t" style="margin:0">Project Readiness Dashboard</h2>
+        <p class="sub" style="margin:4px 0 0">Weighted 100-point clarity check across six requirement categories.</p>
+      </div>
+      <span class="engine-badge" id="engineBadge" hidden>Rule-based</span>
+    </div>
 
-<div class="card" style="margin-bottom:16px"><div class="bar"><h4>Project brief (editable)</h4><div class="row" style="margin:0"><button class="sm" id="cpBrief">Copy</button><button class="sm" id="saveB">Save</button><button class="sm" id="rstB">Reset</button><button class="sm p" id="pdf">Export PDF</button></div></div>
-<textarea id="brief" spellcheck="false" aria-label="Project brief"></textarea></div>
+    <div class="ready-card" id="readinessEmpty">
+      <div class="empty">
+        <p style="margin:0 0 12px">No request analysed yet. Paste a client message above or load a sample to view the 6-category Readiness Score.</p>
+        <button type="button" class="btn p sm" id="readyDemoBtn">Load Mobile App Sample</button>
+      </div>
+    </div>
 
-<div class="two">
-<div class="card"><div class="bar"><h4>Deliverables checklist</h4><button class="sm" id="cpCk">Copy</button></div>
-<div class="pr"><b id="pc">0 of 0 completed</b><span class="hint" id="pp">0%</span></div><div class="prog"><i id="pb"></i></div>
-<div id="ck"></div><div class="row"><input type="text" id="nck" placeholder="Add a new task" style="flex:1;min-width:150px" maxlength="200"><button class="p" id="addCk">Add task</button></div></div>
-<div class="card"><div class="bar"><h4>Questions for the client</h4><button class="sm" id="cpQ">Copy all</button></div>
-<div id="qs"></div><div class="row"><input type="text" id="nq" placeholder="Add a new question" style="flex:1;min-width:150px" maxlength="300"><select id="nqp" style="width:100px"><option value="HIGH">HIGH</option><option value="MED" selected>MEDIUM</option><option value="LOW">LOW</option></select><button class="p" id="addQ">Add</button></div></div></div>
+    <div class="ready-card" id="readinessDash" hidden>
+      <div class="ready-top">
+        <div class="gauge-wrap" aria-label="Readiness score gauge">
+          <svg class="gauge-svg" viewBox="0 0 120 120">
+            <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+            <circle class="gauge-fg" id="gaugeFg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+          </svg>
+          <div class="gauge-center">
+            <span class="gauge-pct" id="gaugePct">0%</span>
+            <span class="gauge-lbl">Readiness</span>
+          </div>
+        </div>
+        <div class="ready-meta">
+          <span class="tier-pill mod" id="tierPill">Moderate readiness</span>
+          <h3 id="readyHeadline">Project needs clarification</h3>
+          <p id="readySub">Resolve outstanding decisions before final commitment.</p>
+          <div class="row" style="margin-top:10px">
+            <span class="tag c" id="rSumC">0 Confirmed</span>
+            <span class="tag u" id="rSumU">0 Unclear</span>
+            <span class="tag m" id="rSumM">0 Missing</span>
+          </div>
+        </div>
+      </div>
+      <div class="ready-bars" id="readyBars"></div>
+    </div>
+  </div>
+</section>
 
-<div class="card" style="margin-top:16px"><div class="bar"><h4>Client clarification email (editable)</h4><div class="row" style="margin:0"><button class="sm p" id="genE">Generate email</button><button class="sm" id="cpE">Copy email</button><button class="sm" id="mailE">Open in email app</button></div></div>
-<textarea id="email" placeholder="Press Generate email to draft a message from the questions above." aria-label="Email"></textarea></div>
-</div></section>
+<section id="res" class="alt" hidden>
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h2 class="t" style="margin:0">Analysis Results</h2>
+        <p class="sub" style="margin:4px 0 0">Review classifications, refine deliverables &amp; questions, and export documents.</p>
+      </div>
+      <div class="row" style="margin:0">
+        <button type="button" class="btn p" id="saveP">Save project</button>
+        <button type="button" class="btn sec" id="jumpCompare">Compare with revised</button>
+        <button type="button" class="btn" id="cpAll">Copy full report</button>
+      </div>
+    </div>
 
-<section id="history" class="alt"><div class="wrap"><div class="bar"><div><h2 class="t" style="margin:0">Project history</h2><p class="sub" style="margin:4px 0 0">Saved in this browser only (localStorage).</p></div><button class="btn d" id="clrH">Clear history</button></div><div class="hist" id="hist"></div></div></section>
+    <div id="resBanner" class="alert info" hidden role="status">
+      <span id="resBannerTxt"></span>
+      <button type="button" class="alert-close" data-close="resBanner" aria-label="Dismiss">&times;</button>
+    </div>
 
-<footer>BriefReady &middot; Clarity Before Commitment &middot; Rule-based analysis, not an AI model. Built for a college competition.</footer>
-<div id="printArea"></div><div id="toast" role="status"></div>
+    <div class="stats">
+      <div class="st c"><span>Confirmed</span><span class="st-num" id="nc">0</span></div>
+      <div class="st u"><span>Unclear</span><span class="st-num" id="nu">0</span></div>
+      <div class="st m"><span>Missing</span><span class="st-num" id="nm">0</span></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h4>Original request, marked</h4>
+        <div id="orig" class="orig"></div>
+        <p class="hint" style="margin:10px 0 0"><mark class="c">Confirmed</mark> = stated by client &middot; <mark class="u">Unclear</mark> = vague wording &middot; Missing items have no phrase in the text.</p>
+      </div>
+      <div class="card">
+        <h4>Sentence-by-sentence clarity</h4>
+        <div id="heard"></div>
+      </div>
+    </div>
+
+    <div class="cols" id="cols"></div>
+
+    <div class="card" id="aiResults" hidden style="margin-bottom:16px">
+      <h4>Gemini AI analysis</h4>
+      <p id="aiSummary" class="hint"></p>
+      <div class="two">
+        <div>
+          <h4>Confirmed requirements</h4>
+          <ul id="aiConfirmed"></ul>
+        </div>
+        <div>
+          <h4>Unclear points</h4>
+          <ul id="aiUnclear"></ul>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <h4>Missing information</h4>
+          <ul id="aiMissing"></ul>
+        </div>
+        <div>
+          <h4>Questions for the client</h4>
+          <ul id="aiQuestions"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="bar">
+        <h4>Project brief (editable)</h4>
+        <div class="row" style="margin:0">
+          <button type="button" class="sm" id="cpBrief">Copy</button>
+          <button type="button" class="sm" id="saveB">Save</button>
+          <button type="button" class="sm" id="rstB">Reset</button>
+        </div>
+      </div>
+      <textarea id="brief" spellcheck="false" aria-label="Project brief"></textarea>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="bar">
+          <h4>Deliverables checklist</h4>
+          <button type="button" class="sm" id="cpCk">Copy</button>
+        </div>
+        <div class="pr"><b id="pc">0 of 0 completed</b><span class="hint" id="pp">0%</span></div>
+        <div class="prog"><i id="pb"></i></div>
+        <div id="ck"></div>
+        <div class="row">
+          <input type="text" id="nck" placeholder="Add a new deliverable or confirmation task" style="flex:1;min-width:160px" maxlength="200">
+          <button type="button" class="p" id="addCk">Add task</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="bar">
+          <h4>Questions for the client</h4>
+          <button type="button" class="sm" id="cpQ">Copy all</button>
+        </div>
+        <div id="qs"></div>
+        <div class="row">
+          <input type="text" id="nq" placeholder="Add a clarification question" style="flex:1;min-width:160px" maxlength="300">
+          <select id="nqp" style="width:112px" aria-label="New question priority">
+            <option value="HIGH">HIGH</option>
+            <option value="MED" selected>MEDIUM</option>
+            <option value="LOW">LOW</option>
+          </select>
+          <button type="button" class="p" id="addQ">Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="bar">
+        <h4>Client clarification email (editable)</h4>
+        <div class="row" style="margin:0">
+          <button type="button" class="sm p" id="genE">Generate email</button>
+          <button type="button" class="sm" id="cpE">Copy email</button>
+          <button type="button" class="sm" id="mailE">Open in email app</button>
+        </div>
+      </div>
+      <textarea id="email" placeholder="Press Generate email to draft a polite clarification message from the questions above." aria-label="Email"></textarea>
+    </div>
+
+    <div class="export-card" id="exportArea">
+      <div class="export-row">
+        <div>
+          <h4 style="margin-bottom:4px">Export &amp; document generation</h4>
+          <p class="hint" style="margin:0">Download formatted PDF or DOCX files for your brief, deliverables checklist, client questions, or full report.</p>
+        </div>
+        <div class="export-controls">
+          <select id="exportScope" aria-label="Select document to export">
+            <option value="full">Full Report (All Sections)</option>
+            <option value="brief">Project Brief Only</option>
+            <option value="checklist">Deliverables Checklist Only</option>
+            <option value="questions">Client Questions Only</option>
+          </select>
+          <button type="button" class="btn p" id="expPdf"><span class="spin"></span><span id="expPdfLbl">Download PDF</span></button>
+          <button type="button" class="btn sec" id="expDocx"><span class="spin"></span><span id="expDocxLbl">Download DOCX</span></button>
+          <button type="button" class="btn" id="expCopy">Copy Selected</button>
+        </div>
+      </div>
+      <div id="expMsg" class="alert info" hidden role="status">
+        <span id="expMsgTxt"></span>
+        <button type="button" class="alert-close" data-close="expMsg" aria-label="Dismiss">&times;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h2 class="t" style="margin:0">Request Comparison</h2>
+        <p class="sub" style="margin:4px 0 0">Compare an original client message against a revised follow-up to see what was added, resolved, unchanged, or still missing.</p>
+      </div>
+      <div class="row" style="margin:0">
+        <button type="button" class="sm" id="cmpUseCurr" disabled>Use current request as Original</button>
+        <button type="button" class="sm p" id="cmpSample">Try sample before &amp; after</button>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <div class="bar">
+          <h4>1. Original request</h4>
+          <span class="hint" id="cmpOrigCnt">0 / 5000</span>
+        </div>
+        <textarea id="cmpOrig" maxlength="5000" placeholder="Paste the initial vague client request…"></textarea>
+      </div>
+      <div class="card">
+        <div class="bar">
+          <h4>2. Revised / follow-up request</h4>
+          <span class="hint" id="cmpRevCnt">0 / 5000</span>
+        </div>
+        <textarea id="cmpRev" maxlength="5000" placeholder="Paste the client&rsquo;s updated message after clarification…"></textarea>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:0">
+      <button type="button" class="btn p" id="cmpGo"><span class="spin"></span><span id="cmpGoLbl">Compare Requests</span></button>
+      <button type="button" class="btn" id="cmpSwap">Swap</button>
+      <button type="button" class="btn" id="cmpClr">Clear Comparison</button>
+    </div>
+    <div class="load-bar" id="cmpLoader" hidden aria-hidden="true"><i></i></div>
+    <div id="cmpMsg" class="alert errb" hidden role="alert">
+      <span id="cmpMsgTxt"></span>
+      <button type="button" class="alert-close" data-close="cmpMsg" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <div id="cmpRes" hidden>
+      <div class="cmp-delta">
+        <div class="cmp-scores">
+          <span>Readiness: <strong id="cmpScoreA">0%</strong></span>
+          <span>&rarr;</span>
+          <span><strong id="cmpScoreB">0%</strong></span>
+          <span class="delta-badge up" id="cmpDeltaBadge">+0%</span>
+        </div>
+        <div class="row" style="margin:0">
+          <span class="engine-badge" id="cmpEngineBadge">Rule-based</span>
+          <button type="button" class="sm p" id="cmpSendRev">Open revised in Main Analysis</button>
+        </div>
+      </div>
+
+      <div class="cmp-stats">
+        <div class="st c"><span>Added</span><span class="st-num" id="cAddN">0</span></div>
+        <div class="st c"><span>Resolved</span><span class="st-num" id="cResN">0</span></div>
+        <div class="st u"><span>Unchanged</span><span class="st-num" id="cUncN">0</span></div>
+        <div class="st m"><span>Still Missing</span><span class="st-num" id="cMisN">0</span></div>
+      </div>
+
+      <div class="cmp-grid" id="cmpGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section id="history" class="alt">
+  <div class="wrap">
+    <div class="bar">
+      <div>
+        <h2 class="t" style="margin:0">Project history</h2>
+        <p class="sub" style="margin:4px 0 0">Saved locally in this browser (localStorage) with Readiness Scores.</p>
+      </div>
+      <button type="button" class="btn d" id="clrH">Clear history</button>
+    </div>
+    <div class="hist" id="hist"></div>
+  </div>
+</section>
+
+<footer>BriefReady &middot; Clarity Before Commitment &middot; Team Commit and Pray &middot; Round 3 Platform</footer>
+<div id="printArea"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-var EX=["I want a modern website for my business. Make it simple and complete it ASAP.",
-"Hi, need a mobile app like Zomato for my restaurant, 5 screens, with login and online payments. Budget around \u20B950,000, ready by 20 December. I will provide the logo and photos. Should look professional.",
-"Can you make us a logo? Something cool and creative, quick turnaround."];
+/* ===== Sample Data & Rule Engine (Fallback + Evidence Verifier) ===== */
+var EX=[
+  "I want a modern website for my business. Make it simple and complete it ASAP.",
+  "Hi, need a mobile app like Zomato for my restaurant, 5 screens, with login and online payments. Budget around \u20B950,000, ready by 20 December. I will provide the logo and photos. Should look professional.",
+  "Can you make us a logo? Something cool and creative, quick turnaround."
+];
+var CMP_EX={
+  orig:"I want a modern website for my business. Make it simple and complete it ASAP.",
+  rev:"I want a 5-page business website for our dental clinic patients, with appointment booking and a contact form. Budget is \u20B940,000, ready by 25 January. I will provide the logo and clinic photos. Design should match clean healthcare sites."
+};
+var DEMO="I need a modern website for my business. It should look attractive and work on mobile. Add payment options and some other features. I need it soon.";
+
 var MON="(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*";
 var DAY="(?:mon|tues|wednes|thurs|fri|satur|sun)day";
 var R={
-del:/\b(web ?site|web app(?:lication)?|mobile app(?:lication)?|landing page|online store|e-?commerce (?:store|site|website)|portfolio(?: site| website)?|blog|dashboard|chatbot|logo|brand identity|branding|poster|video|game|software|app|system|api|plugin|crm|erp)\b(\s+(?:for|of)\s+(?:my|our|the|a|an)\s+(?!and\b|with\b|that\b|which\b|to\b|so\b|but\b|it\b|in\b|by\b)[a-z-]+(?:\s+(?!and\b|with\b|that\b|which\b|to\b|so\b|but\b|it\b|in\b|by\b|where\b|because\b)[a-z-]+)?)?/i,
-num:/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(pages?|screens?|sections?|languages?|products?|revisions?)\b/gi,
-page:/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|single)[- ](?:pages?|screens?)\b/i,
-dead:new RegExp("\\b(?:by|before|until|within|in|on)\\s+(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?"+MON+"|"+MON+"\\s+\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}[\\/-]\\d{1,2}(?:[\\/-]\\d{2,4})?|\\d+\\s+(?:days?|weeks?|months?)|(?:next\\s+)?(?:"+DAY+"|week|month)|tomorrow|end of (?:the )?(?:week|month|year))","i"),
-bud:/(?:\u20B9|rs\.?\s?|inr\s?|\$|usd\s?|\u20AC)\s?\d+(?:,\d+)*(?:\.\d+)?\s?(?:k|lakhs?|cr)?\b|\b\d+(?:\.\d+)?\s?(?:lakhs?|lacs?|crores?|thousand|million|k)\b(?:\s?(?:rupees|rs|inr))?|\b\d+(?:,\d+)*\s?(?:rupees|rs|inr|dollars|usd|bucks)\b|\bbudget\s+(?:of|is)\s+[^.,;\n]+/i,
-feat:/\b(login|sign[- ]?up|sign[- ]?in|authentication|contact form|payments?|checkout|cart|search|chat|notifications?|admin (?:panel|dashboard)|dashboard|blog|gallery|booking|appointments?|newsletter|multilingual|reviews?|maps?|analytics|inventory|invoicing|user accounts?)\b/gi,
-plat:/\b(android|ios|iphone|wordpress|shopify|react|flutter|wix|webflow|laravel|django|flask)\b/i,
-aud:/\bfor (?:my |our |the )?(customers|students|clients|patients|users|teachers|employees|members|kids|children|farmers|shoppers|visitors)\b/i,
-own:/\b(?:I|we)(?: will| can|'ll|\u2019ll)? (?:provide|supply|send|share|give)\s[^.;\n]+|\b(?:I|we) (?:already )?have (?:a |the |my |our )?(?:logo|content|images|photos|brand guidelines|domain|hosting)[^.;\n]*/i};
+  del:/\b(web ?site|web app(?:lication)?|mobile app(?:lication)?|landing page|online store|e-?commerce (?:store|site|website)|portfolio(?: site| website)?|blog|dashboard|chatbot|logo|brand identity|branding|poster|video|game|software|app|system|api|plugin|crm|erp)\b(\s+(?:for|of)\s+(?:my|our|the|a|an)\s+(?!and\b|with\b|that\b|which\b|to\b|so\b|but\b|it\b|in\b|by\b)[a-z-]+(?:\s+(?!and\b|with\b|that\b|which\b|to\b|so\b|but\b|it\b|in\b|by\b|where\b|because\b)[a-z-]+)?)?/i,
+  num:/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(pages?|screens?|sections?|languages?|products?|revisions?)\b/gi,
+  page:/\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|single)[- ](?:pages?|screens?)\b/i,
+  dead:new RegExp("\\b(?:by|before|until|within|in|on)\\s+(?:the\\s+)?(?:\\d{1,2}(?:st|nd|rd|th)?\\s+(?:of\\s+)?"+MON+"|"+MON+"\\s+\\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}[\\/-]\\d{1,2}(?:[\\/-]\\d{2,4})?|\\d+\\s+(?:days?|weeks?|months?)|(?:next\\s+)?(?:"+DAY+"|week|month)|tomorrow|end of (?:the )?(?:week|month|year))","i"),
+  bud:/(?:\u20B9|rs\.?\s?|inr\s?|\$|usd\s?|\u20AC)\s?\d+(?:,\d+)*(?:\.\d+)?\s?(?:k|lakhs?|lacs?|crores?|cr|million|m)?\b|\b\d+(?:\.\d+)?\s?(?:lakhs?|lacs?|crores?|thousand|million|k)\b(?:\s?(?:rupees|rs|inr))?|\b\d+(?:,\d+)*\s?(?:rupees|rs|inr|dollars|usd|bucks)\b|\bbudget\s+(?:of|is|around|about)\s+(?:[^.,;\n]|,(?=\d))+/i,
+  feat:/\b(login|sign[- ]?up|sign[- ]?in|authentication|contact form|payments?|checkout|cart|search|chat|notifications?|admin (?:panel|dashboard)|dashboard|blog|gallery|booking|appointments?|newsletter|multilingual|reviews?|maps?|analytics|inventory|invoicing|user accounts?)\b/gi,
+  plat:/\b(android|ios|iphone|wordpress|shopify|react|flutter|wix|webflow|laravel|django|flask)\b/i,
+  aud:/\bfor (?:my |our |the )?(?:[a-z]+\s+){0,2}(customers|students|clients|patients|users|teachers|employees|members|kids|children|farmers|shoppers|visitors)\b/i,
+  own:/\b(?:I|we)(?: will| can|'ll|\u2019ll)? (?:provide|supply|send|share|give)\s[^.;\n]+|\b(?:I|we) (?:already )?have (?:a |the |my |our )?(?:logo|content|images|photos|brand guidelines|domain|hosting)[^.;\n]*/i
+};
 var VG=[
-{k:"style",re:/\b(modern|contemporary|trendy|stylish|sleek|fancy|attractive|beautiful|nice|good[- ]looking|professional|premium|cool|catchy|creative|unique|innovative)\b/gi,why:"Taste words mean different things to different people.",q:function(w){return"What does "+w+" look like to you? Please share 2\u20133 example sites or designs."},p:"MED"},
-{k:"simple",re:/\b(simple|simply|minimal(?:ist)?|clean|basic|lightweight|easy|intuitive|user[- ]friendly)\b/gi,why:"Could mean fewer pages, fewer features or just a plain look.",q:function(w){return"What does "+w+" mean here: fewer pages, fewer features, or a plain look?"},p:"MED"},
-{k:"time",re:/\b(asap|as soon as possible|urgent(?:ly)?|quick(?:ly)?|soon|fast|immediately|right away|at the earliest|shortly|rush|couple of (?:days|weeks)|this week|next week|this month|next month|this weekend)\b/gi,why:"No actual date was given.",q:function(w){return"What is the exact deadline (a date) behind "+w+"?"},p:"HIGH"},
-{k:"done",re:/\b(complete|completed|full|fully|finished|proper|everything|all (?:the )?features|end[- ]to[- ]end)\b/gi,why:"No finish line is stated.",q:function(w){return"What counts as "+w+"? Which items must be done before you sign off?"},p:"HIGH"},
-{k:"cost",re:/\b(cheap|cheaply|affordable|low[- ]cost|reasonable|budget[- ]friendly|inexpensive)\b/gi,why:"No budget figure is given.",q:function(w){return"What budget range is behind "+w+"?"},p:"HIGH"},
-{k:"vol",re:/\b(some|few|several|many|a lot of|lots of|etc\.?|and so on|stuff|things|various|multiple|big|large|small)\b/gi,why:"No exact quantity or list.",q:function(w){return"Can you give exact numbers or a list instead of "+w+"?"},p:"MED"},
-{k:"ref",re:/\b(similar to|same as|just like|something like|inspired by|like (?:amazon|flipkart|uber|zomato|swiggy|airbnb|facebook|instagram|netflix|youtube|whatsapp|paytm))\b/gi,why:"Unclear which parts of the reference should be copied.",q:function(w){return"Which exact site or app is "+w+", and which parts should be copied?"},p:"MED"},
-{k:"qual",re:/\b(scalable|robust|secure|high[- ]performance|seo[- ]friendly|optimi[sz]ed|best|better|world[- ]class|top[- ]notch|mobile[- ]friendly|responsive|cross[- ]platform|compatible|fully functional|user experience|ux|ui|reliable|stable|bug[- ]free|perfect)\b/gi,why:"Not measurable as written.",q:function(w){return"How will "+w+" be measured or checked?"},p:"MED"},
-{k:"feel",re:/\b(wow|pop|stand out|eye[- ]catching|engaging|impressive|appealing|trending|latest|up[- ]to[- ]date|next[- ]level|advanced|powerful|interactive|dynamic|flexible|customi[sz]able|seamless|smooth|polished|elegant|luxur\w+|classy|fun|friendly|lively|vibrant|updated)\b/gi,why:"A feeling, not something a developer can check.",q:function(w){return"What should "+w+" mean in practice? An example or reference would help."},p:"MED"},
-{k:"ai",re:/\b(ai|a\.i\.|artificial intelligence|machine learning|automation|automated|automatic(?:ally)?|smart|intelligent|real[- ]time)\b/gi,why:"A buzzword with no described behaviour.",q:function(w){return"What exactly should "+w+" do? Describe one example from input to result."},p:"HIGH"},
-{k:"integ",re:/\b(integrat\w+|sync(?:ed)?|connect(?:ed)? (?:to|with))\b/gi,why:"Which systems and which data is not stated.",q:function(w){return"Which systems does "+w+" involve, and what data moves between them?"},p:"MED"},
-{k:"who",re:/\b(everyone|anyone|everybody|all users|general public|people|anybody)\b/gi,why:"The audience is too broad to design for.",q:function(w){return"Who exactly is "+w+"? Name the main type of person."},p:"MED"},
-{k:"hedge",re:/\b(maybe|perhaps|i think|i guess|not sure|kind of|sort of|you know|whatever|anything|up to you|your choice|you decide|as you (?:like|see fit|wish)|idk|or so|roughly|approximately|if possible|if needed|as needed|and more|and others|any other|extras|something|somehow)\b/gi,why:"Sounds undecided or open-ended.",q:function(w){return"You said "+w+". What is the actual decision, or who will make it?"},p:"MED"}];
-var TOPIC={time:"deadline",cost:"budget",done:"done",style:"design",ref:"design"};
+  {k:"style",re:/\b(modern|contemporary|trendy|stylish|sleek|fancy|attractive|beautiful|nice|good[- ]looking|professional|premium|cool|catchy|creative|unique|innovative)\b/gi,why:"Taste words mean different things to different people.",q:function(w){return"What does "+w+" look like to you? Please share 2\u20133 example sites or designs."},p:"MED"},
+  {k:"simple",re:/\b(simple|simply|minimal(?:ist)?|clean|basic|lightweight|easy|intuitive|user[- ]friendly)\b/gi,why:"Could mean fewer pages, fewer features or just a plain look.",q:function(w){return"What does "+w+" mean here: fewer pages, fewer features, or a plain look?"},p:"MED"},
+  {k:"time",re:/\b(asap|as soon as possible|urgent(?:ly)?|quick(?:ly| turnaround)?|soon|fast|immediately|right away|at the earliest|shortly|rush|couple of (?:days|weeks)|this week|next week|this month|next month|this weekend)\b/gi,why:"No actual date was given.",q:function(w){return"What is the exact deadline (a date) behind "+w+"?"},p:"HIGH"},
+  {k:"done",re:/\b(complete|completed|full|fully|finished|proper|everything|all (?:the )?features|end[- ]to[- ]end)\b/gi,why:"No finish line is stated.",q:function(w){return"What counts as "+w+"? Which items must be done before you sign off?"},p:"HIGH"},
+  {k:"cost",re:/\b(cheap|cheaply|affordable|low[- ]cost|reasonable|budget[- ]friendly|inexpensive)\b/gi,why:"No budget figure is given.",q:function(w){return"What budget range is behind "+w+"?"},p:"HIGH"},
+  {k:"approx",re:/\b(around|approx\.?|approximately|roughly|about)\s+(?=(?:\u20B9|rs\.?\s?|inr\s?|\$|usd\s?|\u20AC|\d))/gi,why:"Approximate figure — exact firm limit is not confirmed.",q:function(w){return"You wrote "+w+" before the amount. What is the firm budget or upper limit?"},p:"HIGH"},
+  {k:"vol",re:/\b(some|few|several|many|a lot of|lots of|etc\.?|and so on|stuff|things|various|multiple|big|large|small)\b/gi,why:"No exact quantity or list.",q:function(w){return"Can you give exact numbers or a list instead of "+w+"?"},p:"MED"},
+  {k:"ref",re:/\b(similar to|same as|just like|something like|inspired by|like (?:amazon|flipkart|uber|zomato|swiggy|airbnb|facebook|instagram|netflix|youtube|whatsapp|paytm))\b/gi,why:"Unclear which parts of the reference should be copied.",q:function(w){return"Which exact site or app is "+w+", and which parts should be copied?"},p:"MED"},
+  {k:"qual",re:/\b(scalable|robust|secure|high[- ]performance|seo[- ]friendly|optimi[sz]ed|best|better|world[- ]class|top[- ]notch|mobile[- ]friendly|responsive|cross[- ]platform|compatible|fully functional|user experience|ux|ui|reliable|stable|bug[- ]free|perfect)\b/gi,why:"Not measurable as written.",q:function(w){return"How will "+w+" be measured or checked?"},p:"MED"},
+  {k:"feel",re:/\b(wow|pop|stand out|eye[- ]catching|engaging|impressive|appealing|trending|latest|up[- ]to[- ]date|next[- ]level|advanced|powerful|interactive|dynamic|flexible|customi[sz]able|seamless|smooth|polished|elegant|luxur\w+|classy|fun|friendly|lively|vibrant|updated)\b/gi,why:"A feeling, not something a developer can check.",q:function(w){return"What should "+w+" mean in practice? An example or reference would help."},p:"MED"},
+  {k:"ai",re:/\b(ai|a\.i\.|artificial intelligence|machine learning|automation|automated|automatic(?:ally)?|smart|intelligent|real[- ]time)\b/gi,why:"A buzzword with no described behaviour.",q:function(w){return"What exactly should "+w+" do? Describe one example from input to result."},p:"HIGH"},
+  {k:"integ",re:/\b(integrat\w+|sync(?:ed)?|connect(?:ed)? (?:to|with))\b/gi,why:"Which systems and which data is not stated.",q:function(w){return"Which systems does "+w+" involve, and what data moves between them?"},p:"MED"},
+  {k:"who",re:/\b(everyone|anyone|everybody|all users|general public|people|anybody)\b/gi,why:"The audience is too broad to design for.",q:function(w){return"Who exactly is "+w+"? Name the main type of person."},p:"MED"},
+  {k:"hedge",re:/\b(maybe|perhaps|i think|i guess|not sure|kind of|sort of|you know|whatever|anything|up to you|your choice|you decide|as you (?:like|see fit|wish)|idk|or so|if possible|if needed|as needed|and more|and others|any other|extras|somehow|or something)\b/gi,why:"Sounds undecided or open-ended.",q:function(w){return"You said "+w+". What is the actual decision, or who will make it?"},p:"MED"}
+];
+
 function M(){var a=arguments;return{key:a[0],label:a[1],p:a[2],q:a[3],chk:a[4],kind:a[5]||"all"}}
 var MISS=[
-M("pages","Number of pages or screens","HIGH","How many pages (or screens) are needed, and what should each contain?","Page / screen list","dig"),
-M("formats","Formats, sizes and number of variations","HIGH","Which file formats and sizes do you need, and how many design options should we show?","Formats and variations list","cre"),
-M("features","Features required","HIGH","Which features are required (for example contact form, login, payments)?","Feature list","dig"),
-M("content","Who provides content, images and logo","MED","Who will provide the text, images and logo, and by when?","Content and images (owner and date)"),
-M("deadline","Exact deadline","HIGH","What is the exact delivery date?","Final delivery date"),
-M("budget","Budget","HIGH","What is the budget for this project?","Budget agreed"),
-M("done","Definition of a completed project","HIGH","What counts as a completed project, and who signs it off?","Acceptance criteria and sign-off"),
-M("audience","Target audience","MED","Who is this for, and what must they be able to do?","Target audience"),
-M("platform","Platform or technology","MED","Which platform or technology should be used (or is any fine)?","Platform and tech choice","dig"),
-M("design","Design references and branding","MED","Do you have a logo, brand colours or reference designs we should follow?","Design references and branding"),
-M("hosting","Domain, hosting and after-launch support","LOW","Who handles the domain and hosting, and is support needed after launch?","Domain, hosting and support","dig"),
-M("revisions","Number of revision rounds","LOW","How many revision rounds are included?","Revision rounds agreed"),
-M("approver","Who approves and gives feedback","LOW","Who is the single contact who approves work?","Approver named")];
-var DET={pages:"page",features:"feat",content:"own",deadline:"dead",budget:"bud",audience:"aud",platform:"plat"};
-var EXTRA={done:/\b(acceptance|definition of done|sign[- ]?off|approved? by|done when|complete when|success)\b/i,design:/\b(logo|brand\w*|colou?rs?|mock-?ups?|figma|reference|examples?)\b/i,hosting:/\b(domain|hosting|host|maintenance|support|updates?)\b/i,revisions:/\brevisions?\b|\brounds? of\b/i,approver:/\b(approv\w*|decision[- ]maker|point of contact|feedback from)\b/i,formats:/\b(png|svg|pdf|mp4|jpe?g|format|resolution|variations?|concepts?)\b/i};
-var S={text:"",conf:[],un:[],mi:[],ck:[],qs:[]};
+  M("pages","Number of pages or screens","HIGH","How many pages (or screens) are needed, and what should each contain?","Page / screen list","dig"),
+  M("formats","Formats, sizes and number of variations","HIGH","Which file formats and sizes do you need, and how many design options should we show?","Formats and variations list","cre"),
+  M("features","Features required","HIGH","Which features are required (for example contact form, login, payments)?","Feature list","dig"),
+  M("content","Who provides content, images and logo","MED","Who will provide the text, images and logo, and by when?","Content and images (owner and date)"),
+  M("deadline","Exact deadline","HIGH","What is the exact delivery date?","Final delivery date"),
+  M("budget","Budget","HIGH","What is the budget for this project?","Budget agreed"),
+  M("done","Definition of a completed project","HIGH","What counts as a completed project, and who signs it off?","Acceptance criteria and sign-off"),
+  M("audience","Target audience","MED","Who is this for, and what must they be able to do?","Target audience"),
+  M("platform","Platform or technology","MED","Which platform or technology should be used (or is any fine)?","Platform and tech choice","dig"),
+  M("design","Design references and branding","MED","Do you have a logo, brand colours or reference designs we should follow?","Design references and branding"),
+  M("hosting","Domain, hosting and after-launch support","LOW","Who handles the domain and hosting, and is support needed after launch?","Domain, hosting and support","dig"),
+  M("revisions","Number of revision rounds","LOW","How many revision rounds are included?","Revision rounds agreed"),
+  M("approver","Who approves and gives feedback","LOW","Who is the single contact who approves work?","Approver named")
+];
+var EXTRA={
+  done:/\b(acceptance|definition of done|sign[- ]?off|approved? by|done when|complete when|success)\b/i,
+  design:/\b(logo|brand\w*|colou?rs?|mock-?ups?|figma|reference|examples?)\b/i,
+  hosting:/\b(domain|hosting|host|maintenance|support|updates?)\b/i,
+  revisions:/\brevisions?\b|\brounds? of\b/i,
+  approver:/\b(approv\w*|decision[- ]maker|point of contact|feedback from)\b/i,
+  formats:/\b(png|svg|pdf|mp4|jpe?g|format|resolution|variations?|concepts?)\b/i
+};
+
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function toast(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},1600)}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):""}
+function art(w){return/^[aeiou]/i.test(w)?"an":"a"}
+function toast(t){var e=$("toast");e.textContent=t;e.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},2200)}
+function showAlert(id,txt,kind){
+  var el=$(id),tx=$(id+"Txt");if(!el)return;
+  if(!txt){el.hidden=true;return}
+  el.className="alert "+(kind||"info");if(tx)tx.textContent=txt;el.hidden=false;
+}
+function autoResize(el){el.style.height="auto";el.style.height=Math.max(38,el.scrollHeight)+"px"}
 
 function analyse(T){
-var conf=[],ranges=[],low=T.toLowerCase(),flags={},m,i;
-function add(t,ev,cat,idx){if(low.indexOf(ev.toLowerCase())<0)return false;conf.push({t:t,ev:ev,cat:cat||""});ranges.push([idx,idx+ev.length,"c"]);return true}
-m=R.del.exec(T);var delw="",creative=false;
-if(m){delw=m[1].toLowerCase();creative=/logo|brand|poster|video/.test(delw);add("Deliverable requested",m[0].trim(),"del",m.index)}
-var re=new RegExp(R.num.source,"gi");
-while((m=re.exec(T))){add("Quantity stated: "+m[0],m[0],"num",m.index)}
-flags.page=R.page.test(T)||/\b(single|one)[- ]page\b/i.test(T);
-if((m=R.dead.exec(T))){flags.dead=true;add("Deadline stated",m[0],"deadline",m.index)}
-if((m=R.bud.exec(T))){flags.bud=true;add("Budget stated",m[0].trim(),"budget",m.index)}
-re=new RegExp(R.feat.source,"gi");var seen={},fc=0;
-while((m=re.exec(T))){var f=m[0].toLowerCase();if(seen[f]||f===delw)continue;seen[f]=1;fc++;add("Feature requested: "+f,m[0],"feat",m.index)}
-flags.feat=fc>0;
-if((m=R.plat.exec(T))){flags.plat=true;add("Platform mentioned: "+m[0],m[0],"plat",m.index)}
-if((m=R.aud.exec(T))){flags.aud=true;add("Audience mentioned",m[0],"aud",m.index)}
-if((m=R.own.exec(T))){flags.own=true;add("Content or asset ownership stated",m[0].trim(),"content",m.index)}
-var un=[],vk={},gs={};
-VG.forEach(function(d){var r=new RegExp(d.re.source,"gi"),g={},ws=[];
-while((m=r.exec(T))){var w=m[0].toLowerCase();ranges.push([m.index,m.index+m[0].length,"u"]);if(!g[w]&&!gs[w]){g[w]=1;gs[w]=1;ws.push(m[0])}}
-if(ws.length){vk[d.k]=1;ws.forEach(function(w){un.push({w:w,why:d.why})});
-un.group=un.group||[];un.group.push({w:ws.map(function(x){return"\u201C"+x+"\u201D"}).join(" / "),d:d})}});
-var groups=un.group||[];
-var sq=[],sents=[],sre=/[^\n]*?(?:[.!?;]+(?=\s|$)|(?=\n)|$)/g,sm;
-while((sm=sre.exec(T))){if(!sm[0]){sre.lastIndex++;if(sre.lastIndex>T.length)break;continue}
-var st=sm[0].trim();if(!st)continue;
-var s0=sm.index+sm[0].indexOf(st),s1=s0+st.length,cw=[],uw=[],hc=false,hu=false;
-ranges.forEach(function(r){if(r[0]<s1&&r[1]>s0){var tx=T.slice(r[0],r[1]);if(r[2]==="c"){hc=true;if(cw.indexOf(tx)<0)cw.push(tx)}else{hu=true;if(uw.indexOf(tx)<0)uw.push(tx)}}});
-var greet=/^(hi|hello|hey|dear|thanks?|thank you|regards|good (?:morning|evening|afternoon))\b[ ,!.a-z]{0,24}$/i.test(st);
-var sk=hc&&hu?"mixed":hu?"unclear":hc?"confirmed":greet?"skip":"vague";
-if(sk==="vague"){ranges.push([s0,s1,"u"]);un.push({w:st,why:"Nothing concrete here that a developer can build or check.",sent:true});sq.push({p:"MED",q:"You said \u201C"+st+"\u201D. What exactly should that mean in practice? Please describe one concrete example."})}
-sents.push({s:st,st:sk,cw:cw,uw:uw})}
-var mi=[],miQ=[];
-if(!conf.some(function(c){return c.cat==="del"})){mi.push({label:"What exactly should be delivered",chk:"Deliverable definition"});miQ.push({p:"HIGH",q:"What exactly should be built or delivered?"})}
-MISS.forEach(function(x){
-if(x.kind==="dig"&&creative)return;if(x.key==="content"&&creative)return;if(x.key==="formats"&&!creative)return;if(x.key==="pages"&&creative)return;
-var covered=false;
-if(x.key==="pages")covered=flags.page;else if(x.key==="features")covered=flags.feat;else if(x.key==="content")covered=flags.own;else if(x.key==="deadline")covered=flags.dead||vk.time;else if(x.key==="budget")covered=flags.bud||vk.cost;else if(x.key==="audience")covered=flags.aud||/\b(audience|customers?|users?|visitors?)\b/i.test(T);else if(x.key==="platform")covered=flags.plat;
-else if(x.key==="done")covered=vk.done||EXTRA.done.test(T);else if(x.key==="design")covered=vk.style||vk.ref||EXTRA.design.test(T);else covered=EXTRA[x.key].test(T);
-if(!covered){mi.push({label:x.label,chk:x.chk});miQ.push({p:x.p,q:x.q})}});
-var qs=groups.map(function(g){return{p:g.d.p,q:g.d.q(g.w)}}).concat(sq).concat(miQ);
-var o={HIGH:0,MED:1,LOW:2};qs.sort(function(a,b){return o[a.p]-o[b.p]});
-// every confirmed item must carry exact evidence, otherwise it is demoted
-var ok=conf.filter(function(c){return low.indexOf(c.ev.toLowerCase())>=0});
-var ck=[];
-ok.filter(function(c){return c.cat==="del"||c.cat==="feat"}).forEach(function(c){ck.push({t:c.cat==="del"?cap(c.ev):cap(c.t.replace("Feature requested: ","")),d:true})});
-un.forEach(function(u){ck.push({t:(u.sent?"Clarify: \u201C":"Agree what \u201C")+u.w+(u.sent?"\u201D":"\u201D means"),d:false})});
-mi.forEach(function(x){ck.push({t:x.chk,d:false})});
-return{conf:ok,un:un,mi:mi,ck:ck,qs:qs,ranges:ranges,delw:delw,sents:sents}}
-function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+  var conf=[],ranges=[],low=T.toLowerCase(),flags={},m;
+  function add(t,ev,cat,idx){
+    if(low.indexOf(ev.toLowerCase())<0)return false;
+    conf.push({t:t,ev:ev,cat:cat||""});
+    if(idx>=0)ranges.push([idx,idx+ev.length,"c"]);
+    return true;
+  }
+  m=R.del.exec(T);var delw="",creative=false;
+  if(m){delw=m[1].toLowerCase();creative=/logo|brand|poster|video/.test(delw);add("Deliverable requested",m[0].trim(),"del",m.index)}
+  var re=new RegExp(R.num.source,"gi");
+  while((m=re.exec(T))){
+    add("Quantity stated: "+m[0],m[0],"num",m.index);
+    if(/pages?|screens?/i.test(m[2]))flags.page=true;
+    if(/revisions?/i.test(m[2]))flags.rev=true;
+  }
+  if(R.page.test(T)||/\b(single|one)[- ]page\b/i.test(T))flags.page=true;
+  if((m=R.dead.exec(T))){flags.dead=true;add("Deadline stated",m[0].trim(),"deadline",m.index)}
+  if((m=R.bud.exec(T))){flags.bud=true;add("Budget stated",m[0].trim(),"budget",m.index)}
+  re=new RegExp(R.feat.source,"gi");var seen={},fc=0;
+  while((m=re.exec(T))){var f=m[0].toLowerCase();if(seen[f]||f===delw)continue;seen[f]=1;fc++;add("Feature requested: "+f,m[0],"feat",m.index)}
+  flags.feat=fc>0;
+  if((m=R.plat.exec(T))){flags.plat=true;add("Platform mentioned: "+m[0],m[0],"plat",m.index)}
+  if((m=R.aud.exec(T))){flags.aud=true;add("Audience mentioned",m[0].trim(),"aud",m.index)}
+  if((m=R.own.exec(T))){flags.own=true;add("Content or asset ownership stated",m[0].trim(),"content",m.index)}
+
+  var un=[],vk={},gs={};
+  VG.forEach(function(d){
+    var r=new RegExp(d.re.source,"gi"),g={},ws=[];
+    while((m=r.exec(T))){
+      var w=m[0].trim().toLowerCase();
+      ranges.push([m.index,m.index+m[0].trim().length,"u"]);
+      if(!g[w]&&!gs[w]){g[w]=1;gs[w]=1;ws.push(m[0].trim())}
+    }
+    if(ws.length){
+      vk[d.k]=1;
+      ws.forEach(function(w){un.push({w:w,why:d.why})});
+      un.group=un.group||[];
+      un.group.push({w:ws.map(function(x){return"\u201C"+x+"\u201D"}).join(" / "),d:d});
+    }
+  });
+  var groups=un.group||[];
+  var sq=[],sents=[],sre=/[^\n]*?(?:[.!?;]+(?=\s|$)|(?=\n)|$)/g,sm;
+  while((sm=sre.exec(T))){
+    if(!sm[0]){sre.lastIndex++;if(sre.lastIndex>T.length)break;continue}
+    var st=sm[0].trim();if(!st)continue;
+    var s0=sm.index+sm[0].indexOf(st),s1=s0+st.length,cw=[],uw=[],hc=false,hu=false;
+    ranges.forEach(function(r){
+      if(r[0]<s1&&r[1]>s0){
+        var tx=T.slice(r[0],r[1]);
+        if(r[2]==="c"){hc=true;if(cw.indexOf(tx)<0)cw.push(tx)}
+        else{hu=true;if(uw.indexOf(tx)<0)uw.push(tx)}
+      }
+    });
+    var greet=/^(hi|hello|hey|dear|thanks?|thank you|regards|good (?:morning|evening|afternoon))\b[ ,!.a-z]{0,24}$/i.test(st);
+    var sk=hc&&hu?"mixed":hu?"unclear":hc?"confirmed":greet?"skip":"vague";
+    if(sk==="vague"){
+      ranges.push([s0,s1,"u"]);
+      un.push({w:st,why:"Nothing concrete here that a developer can build or check.",sent:true});
+      sq.push({p:"MED",q:"You said \u201C"+st+"\u201D. What exactly should that mean in practice? Please describe one concrete example."});
+    }
+    sents.push({s:st,st:sk,cw:cw,uw:uw});
+  }
+
+  var mi=[],miQ=[];
+  if(!conf.some(function(c){return c.cat==="del"})){mi.push({label:"What exactly should be delivered",chk:"Deliverable definition",key:"deliverable"});miQ.push({p:"HIGH",q:"What exactly should be built or delivered?"})}
+  MISS.forEach(function(x){
+    if(x.kind==="dig"&&creative)return;
+    if(x.key==="content"&&creative)return;
+    if(x.key==="formats"&&!creative)return;
+    if(x.key==="pages"&&creative)return;
+    var covered=false;
+    if(x.key==="pages")covered=flags.page;
+    else if(x.key==="features")covered=flags.feat;
+    else if(x.key==="content")covered=flags.own;
+    else if(x.key==="deadline")covered=flags.dead||vk.time;
+    else if(x.key==="budget")covered=flags.bud||vk.cost;
+    else if(x.key==="audience")covered=flags.aud||/\b(audience|customers?|users?|visitors?|patients?|students?)\b/i.test(T);
+    else if(x.key==="platform")covered=flags.plat;
+    else if(x.key==="done")covered=vk.done||EXTRA.done.test(T);
+    else if(x.key==="design")covered=vk.style||vk.ref||EXTRA.design.test(T);
+    else if(x.key==="revisions")covered=flags.rev||EXTRA.revisions.test(T);
+    else covered=EXTRA[x.key].test(T);
+    if(!covered){mi.push({label:x.label,chk:x.chk,key:x.key});miQ.push({p:x.p,q:x.q})}
+  });
+  var qs=groups.map(function(g){return{p:g.d.p,q:g.d.q(g.w)}}).concat(sq).concat(miQ);
+  var o={HIGH:0,MED:1,LOW:2};qs.sort(function(a,b){return o[a.p]-o[b.p]});
+  var ok=conf.filter(function(c){return low.indexOf(c.ev.toLowerCase())>=0});
+  var ck=[];
+  ok.filter(function(c){return c.cat==="del"||c.cat==="feat"}).forEach(function(c){
+    ck.push({t:c.cat==="del"?cap(c.ev):cap(c.t.replace("Feature requested: ","")),d:true});
+  });
+  un.forEach(function(u){ck.push({t:(u.sent?"Clarify: \u201C":"Agree what \u201C")+u.w+(u.sent?"\u201D":"\u201D means"),d:false})});
+  mi.forEach(function(x){ck.push({t:x.chk,d:false})});
+
+  var resObj={conf:ok,un:un,mi:mi,ck:ck,qs:qs,ranges:ranges,delw:delw,creative:creative,sents:sents,flags:flags,vk:vk};
+  resObj.readiness=computeReadiness(T,resObj);
+  return resObj;
+}
+
+/* ===== 6-Category Weighted Readiness Score ===== */
+function computeReadiness(T,a){
+  var hasDel=a.conf.some(function(c){return c.cat==="del"});
+  var hasNum=a.conf.some(function(c){return c.cat==="num"})||(a.flags&&a.flags.page);
+  var hasFeat=a.conf.some(function(c){return c.cat==="feat"});
+  var hasPlat=a.conf.some(function(c){return c.cat==="plat"});
+  var hasDead=a.conf.some(function(c){return c.cat==="deadline"});
+  var hasBud=a.conf.some(function(c){return c.cat==="budget"});
+  var hasAud=a.conf.some(function(c){return c.cat==="aud"})||/\b(audience|customers?|users?|visitors?|patients?|students?)\b/i.test(T);
+  var hasOwn=a.conf.some(function(c){return c.cat==="content"});
+  var missKeys={};(a.mi||[]).forEach(function(m){if(m.key)missKeys[m.key]=1});
+
+  var scope=0;
+  if(hasDel)scope+=13;
+  if(hasNum||(a.creative&&!missKeys.formats))scope+=7;
+  if(!missKeys.done)scope+=5;else if(hasDel&&!(a.vk&&a.vk.done))scope+=2;
+  scope=Math.min(25,scope);
+
+  var feat=0;
+  if(a.creative){
+    feat+=hasDel?10:0;
+    if(!missKeys.formats)feat+=6;
+    if(!missKeys.design)feat+=4;
+  }else{
+    if(hasFeat)feat+=12;
+    if(hasPlat)feat+=5;
+    if(hasFeat&&!(a.vk&&a.vk.ai)&&!(a.vk&&a.vk.integ))feat+=3;
+  }
+  feat=Math.min(20,feat);
+
+  var db=0;
+  if(hasDead)db+=10;else if(a.vk&&a.vk.time)db+=3;
+  if(hasBud)db+=(a.vk&&a.vk.approx)?7:10;else if(a.vk&&a.vk.cost)db+=3;
+  db=Math.min(20,db);
+
+  var aud=0;
+  if(hasAud)aud=10;
+  else if(a.vk&&a.vk.who)aud=4;
+
+  var cont=0;
+  if(hasOwn)cont+=9;
+  if(!missKeys.approver)cont+=3;
+  if(!missKeys.design)cont+=3;
+  cont=Math.min(15,cont);
+
+  var host=0;
+  if(a.creative){
+    if(!missKeys.revisions)host+=5;
+    if(!missKeys.formats)host+=5;else host+=3;
+  }else{
+    if(!missKeys.hosting)host+=6;
+    if(!missKeys.revisions)host+=4;
+    if(host===0&&hasDel)host=2;
+  }
+  host=Math.min(10,host);
+
+  var categories=[
+    {name:"Scope and deliverables",score:scope,max:25,note:hasDel?(hasNum?"Deliverable and sizing stated":"Deliverable stated; sizing or sign-off open"):"Deliverable not clearly stated"},
+    {name:"Features and functionality",score:feat,max:20,note:a.creative?(missKeys.formats?"Creative formats need confirmation":"Formats & design context covered"):(hasFeat?(hasPlat?"Features and platform mentioned":"Features listed; platform open"):"No specific features listed")},
+    {name:"Deadline and budget",score:db,max:20,note:(hasDead&&hasBud)?((a.vk&&a.vk.approx)?"Both stated (budget is approximate)":"Deadline and budget stated"):(hasDead||hasBud?"Only one of deadline/budget stated":"Neither firm date nor budget stated")},
+    {name:"Target audience",score:aud,max:10,note:aud===10?"Target users identified":(aud>0?"Audience is too broad":"Target audience not mentioned")},
+    {name:"Content and responsibilities",score:cont,max:15,note:hasOwn?"Asset ownership stated":"Content, logo, or approver not stated"},
+    {name:"Hosting and maintenance",score:host,max:10,note:(!missKeys.hosting&&!missKeys.revisions)?"Hosting and revisions covered":"Hosting, support, or revision rounds open"}
+  ];
+  var total=categories.reduce(function(s,c){return s+c.score},0);
+  var tier=total>=80?"High readiness":total>=50?"Moderate readiness":"Low readiness";
+  var headline=total>=80?"Ready for final commitment":total>=50?"Project needs clarification":"High risk \u2014 clarify before starting";
+  var summary=total>=80?"Core scope, constraints, and ownership are clearly documented.":total>=50?"Resolve outstanding decisions before final commitment.":"Too many critical requirements are vague or missing.";
+  return{score:total,tier:tier,headline:headline,summary:summary,categories:categories};
+}
 
 function marked(T,rg){
-rg=rg.slice().sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});var out="",pos=0;
-rg.forEach(function(r){if(r[0]<pos)return;out+=esc(T.slice(pos,r[0]))+'<mark class="'+r[2]+'">'+esc(T.slice(r[0],r[1]))+"</mark>";pos=r[1]});
-return out+esc(T.slice(pos))}
-function art(w){return/^[aeiou]/i.test(w)?"an":"a"}
+  rg=rg.slice().sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});
+  var out="",pos=0;
+  rg.forEach(function(r){
+    if(r[0]<pos||r[0]<0||r[1]>T.length)return;
+    out+=esc(T.slice(pos,r[0]))+'<mark class="'+r[2]+'">'+esc(T.slice(r[0],r[1]))+"</mark>";
+    pos=r[1];
+  });
+  return out+esc(T.slice(pos));
+}
 
-/* ===== BriefReady application layer (the analysis engine above is your original) ===== */
-var KEY="briefready.projects.v2",TK="briefready.theme",PL={HIGH:"HIGH",MED:"MEDIUM",LOW:"LOW"};
-var MEAN={del:"The client named what should be built. Scope details still need confirming.",num:"A specific quantity was given, so it can be planned and checked.",deadline:"A date or time frame was given. Confirm it is firm.",budget:"A money figure was given. Confirm what it covers.",feat:"The client named this feature. Its exact behaviour may still need detail.",plat:"The client named a platform or technology.",aud:"The client described who it is for.",content:"The client says they will provide material. Confirm what and by when."};
+/* ===== Application State & Flask API Layer ===== */
+var S={text:"",conf:[],un:[],mi:[],ck:[],qs:[],ranges:[],sents:[],readiness:null,engine:"local",fallbackUsed:false,aiAnalysis:null,id:null,title:"",brief:null,email:""};
+var KEY="briefready.projects.v2",TK="briefready.theme",AK="briefready.apiBase",PL={HIGH:"HIGH",MED:"MEDIUM",LOW:"LOW"};
+var MEAN={
+  del:"The client named what should be built. Scope details still need confirming.",
+  num:"A specific quantity was given, so it can be planned and checked.",
+  deadline:"A date or time frame was given. Confirm it is firm.",
+  budget:"A money figure was given. Confirm what it covers.",
+  feat:"The client named this feature. Its exact behaviour may still need detail.",
+  plat:"The client named a platform or technology.",
+  aud:"The client described who it is for.",
+  content:"The client says they will provide material. Confirm what and by when."
+};
+
+function getApiBase(){
+  try{
+    var saved=localStorage.getItem(AK);
+    if(saved!==null&&saved!=="")return saved.replace(/\/+$/,"");
+  }catch(e){}
+  if(location.protocol==="file:"||location.port==="5500"||location.port==="5501")return"http://127.0.0.1:5001";
+  if(/github\.io$/i.test(location.hostname))return"";
+  return"";
+}
+
+function setApiStatus(state,text){
+  var dot=$("apiDot"),lbl=$("apiTxt");
+  if(dot)dot.className="dot "+(state==="on"?"on":state==="err"?"errd":"off");
+  if(lbl)lbl.textContent=text;
+}
+
+function fetchTimeout(url,opts,ms){
+  var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort()},ms||12000):null;
+  var o=Object.assign({},opts||{});
+  if(ctrl)o.signal=ctrl.signal;
+  return fetch(url,o).then(function(r){if(timer)clearTimeout(timer);return r},function(e){if(timer)clearTimeout(timer);throw e});
+}
+
+function checkApiHealth(manual){
+  var base=getApiBase();
+  if(/github\.io$/i.test(location.hostname)&&!base){
+    setApiStatus("off","Local Fallback");
+    if(manual)toast("No Flask URL set; running browser fallback");
+    return Promise.resolve(false);
+  }
+  return fetchTimeout((base||"")+"/api/health",{method:"GET"},2000).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json().catch(function(){return{ok:true}});
+  }).then(function(d){
+    setApiStatus("on","Flask API Ready");
+    if(manual)toast("Connected to Flask backend");
+    return true;
+  }).catch(function(){
+    setApiStatus("off","Local Fallback");
+    if(manual)toast("Flask backend unreachable \u2014 using browser fallback");
+    return false;
+  });
+}
+
+function normalizeReadiness(raw,T,parsed){
+  if(!raw||typeof raw.score!=="number"||!Array.isArray(raw.categories)||!raw.categories.length){
+    return computeReadiness(T,parsed);
+  }
+  var score=Math.max(0,Math.min(100,Math.round(raw.score)));
+  var tier=raw.tier||(score>=80?"High readiness":score>=50?"Moderate readiness":"Low readiness");
+  var headline=raw.headline||(score>=80?"Ready for final commitment":score>=50?"Project needs clarification":"High risk \u2014 clarify before starting");
+  var summary=raw.summary||(score>=80?"Core scope, constraints, and ownership are clearly documented.":score>=50?"Resolve outstanding decisions before final commitment.":"Too many critical requirements are vague or missing.");
+  return{
+    score:score,tier:tier,headline:headline,summary:summary,
+    categories:raw.categories.map(function(c){
+      return{name:c.name||c.category||"Category",score:Number(c.score||0),max:Number(c.max||c.weight||10),note:c.note||c.reason||""};
+    })
+  };
+}
+
+function normalizeAnalysisResponse(T,data){
+  var local=analyse(T);
+  var confirmed=data.confirmedRequirements||data.confirmed;
+  var unclear=data.unclearPoints||data.unclear;
+  var missing=data.missingInformation||data.missing;
+  var questions=data.clientQuestions||data.questions;
+  var conf=Array.isArray(confirmed)?confirmed.map(function(x){
+    var label=typeof x==="string"?x:(x.label||x.title||x.t||"Confirmed requirement");
+    var evidence=typeof x==="string"?x:(x.evidence||x.phrase||x.ev||"");
+    return{t:label,ev:evidence,cat:typeof x==="object"&&x!==null?x.category||x.cat||"":""};
+  }).filter(function(x){return x.ev&&T.toLowerCase().indexOf(x.ev.toLowerCase())>=0}):local.conf;
+  var un=Array.isArray(unclear)?unclear.map(function(x){
+    if(typeof x==="string")return{w:x,why:"Needs clarification.",sent:false};
+    return{w:x.phrase||x.word||x.w||"",why:x.reason||x.why||"Needs clarification.",sent:!!x.sent};
+  }):local.un;
+  var mi=Array.isArray(missing)?missing.map(function(x){
+    if(typeof x==="string")return{label:x,chk:x,key:""};
+    return{label:x.label||x.topic||x.name||"",chk:x.chk||x.checklist_item||x.label||"",key:x.key||""};
+  }):local.mi;
+  var ck=Array.isArray(data.checklist)?data.checklist.map(function(x){
+    if(typeof x==="string")return{t:x,d:false};
+    return{t:x.t||x.text||x.title||"",d:!!(x.d!==undefined?x.d:x.done)};
+  }):local.ck;
+  var qs=Array.isArray(questions)?questions.map(function(x){
+    if(typeof x==="string")return{p:"MED",q:x};
+    var pr=String(x.p||x.priority||"MED").toUpperCase();
+    if(pr==="MEDIUM")pr="MED";
+    if(["HIGH","MED","LOW"].indexOf(pr)<0)pr="MED";
+    return{p:pr,q:x.q||x.question||x.text||""};
+  }):local.qs;
+  var sents=Array.isArray(data.sentences)?data.sentences:local.sents;
+  var ranges=local.ranges;
+  var out={
+    conf:conf,un:un,mi:mi,ck:ck,qs:qs,ranges:ranges,sents:sents,
+    delw:data.deliverable||local.delw,
+    brief:typeof data.brief==="string"&&data.brief.trim()?data.brief:null,
+    engine:data.engine||"Flask AI",
+    fallbackUsed:!!data.fallback_used,
+    aiAnalysis:data
+  };
+  out.readiness=normalizeReadiness(data.readiness,T,out);
+  return out;
+}
+
+function apiAnalyze(T){
+  var base=getApiBase();
+  if(/github\.io$/i.test(location.hostname)&&!base){
+    var loc=analyse(T);loc.engine="Rule-based (Browser)";loc.fallbackUsed=false;
+    return Promise.resolve(loc);
+  }
+  return fetchTimeout((base||"")+"/api/analyze",{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({projectDescription:T})
+  },15000).then(function(r){
+    if(r.status===400||r.status===422){
+      return r.json().catch(function(){return null}).then(function(err){
+        if(err&&(err.error||err.message)){var e=new Error(err.error||err.message);e.isValidation=true;throw e;}
+        throw new Error("Fallback");
+      });
+    }
+    if(!r.ok)throw new Error("Server error ("+r.status+")");
+    return r.json();
+  }).then(function(data){
+    if(data.status&&data.status!== "success")throw new Error(data.message||"AI analysis failed");
+    var analysis=data.analysis||data;
+    setApiStatus("on","Flask API Ready");
+    return normalizeAnalysisResponse(T,analysis);
+  }).catch(function(err){
+    if(err&&err.isValidation)throw err;
+    setApiStatus("off","Local Fallback");
+    var loc=analyse(T);
+    loc.engine="Rule-based fallback";
+    loc.fallbackUsed=true;
+    return loc;
+  });
+}
+
+function compareRequestsLocal(origT,revT){
+  var a=analyse(origT),b=analyse(revT);
+  var aConfMap={},bConfMap={};
+  a.conf.forEach(function(x){aConfMap[(x.cat||"")+":"+x.t.toLowerCase()]=x});
+  b.conf.forEach(function(x){bConfMap[(x.cat||"")+":"+x.t.toLowerCase()]=x});
+  var aUnMap={},bUnMap={};
+  a.un.forEach(function(x){aUnMap[x.w.toLowerCase()]=x});
+  b.un.forEach(function(x){bUnMap[x.w.toLowerCase()]=x});
+  var aMiMap={},bMiMap={};
+  a.mi.forEach(function(x){aMiMap[x.label.toLowerCase()]=x});
+  b.mi.forEach(function(x){bMiMap[x.label.toLowerCase()]=x});
+
+  var added=[],resolved=[],unchanged=[],stillMissing=[];
+  b.conf.forEach(function(x){
+    var k=(x.cat||"")+":"+x.t.toLowerCase();
+    if(!aConfMap[k])added.push(x.t+" (\u201C"+x.ev+"\u201D)");
+    else unchanged.push("Confirmed: "+x.t+" (\u201C"+x.ev+"\u201D)");
+  });
+  a.mi.forEach(function(x){
+    if(!bMiMap[x.label.toLowerCase()])resolved.push("Gap resolved: "+x.label);
+  });
+  a.un.forEach(function(x){
+    var k=x.w.toLowerCase();
+    if(!bUnMap[k])resolved.push("Vague phrase clarified or removed: \u201C"+x.w+"\u201D");
+    else unchanged.push("Still unclear: \u201C"+x.w+"\u201D");
+  });
+  b.mi.forEach(function(x){
+    stillMissing.push(x.label+(aMiMap[x.label.toLowerCase()]?" (was missing before too)":""));
+  });
+
+  return{
+    original_readiness:a.readiness.score,
+    revised_readiness:b.readiness.score,
+    delta:b.readiness.score-a.readiness.score,
+    added:added,resolved:resolved,unchanged:unchanged,still_missing:stillMissing,
+    engine:"Rule-based comparison",fallbackUsed:false
+  };
+}
+
+function apiCompare(origT,revT){
+  return Promise.resolve(compareRequestsLocal(origT,revT));
+}
+
+/* ===== Pure-JS Minimal DOCX Generator (Fallback when Flask /api/export-docx is offline) ===== */
+var CRC_T=(function(){for(var c,t=[],n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;t[n]=c}return t})();
+function crc32(bytes){var c=0xffffffff;for(var i=0;i<bytes.length;i++)c=CRC_T[(c^bytes[i])&0xff]^(c>>>8);return(c^0xffffffff)>>>0}
+function u16(v){return[v&255,(v>>8)&255]}
+function u32(v){return[v&255,(v>>8)&255,(v>>16)&255,(v>>24)&255]}
+function strBytes(s){return new TextEncoder().encode(s)}
+function buildZip(entries){
+  var locals=[],centrals=[],offset=0;
+  entries.forEach(function(ent){
+    var nb=strBytes(ent.name),db=strBytes(ent.data),cr=crc32(db);
+    var lh=[0x50,0x4b,0x03,0x04,20,0,0,0,0,0,0,0,0,0].concat(u32(cr),u32(db.length),u32(db.length),u16(nb.length),u16(0));
+    var lrec=new Uint8Array(lh.length+nb.length+db.length);
+    lrec.set(lh,0);lrec.set(nb,lh.length);lrec.set(db,lh.length+nb.length);
+    locals.push(lrec);
+    var ch=[0x50,0x4b,0x01,0x02,20,0,20,0,0,0,0,0,0,0,0,0].concat(u32(cr),u32(db.length),u32(db.length),u16(nb.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset));
+    var crec=new Uint8Array(ch.length+nb.length);
+    crec.set(ch,0);crec.set(nb,ch.length);
+    centrals.push(crec);
+    offset+=lrec.length;
+  });
+  var cSize=centrals.reduce(function(s,c){return s+c.length},0);
+  var eocd=[0x50,0x4b,0x05,0x06,0,0,0,0].concat(u16(entries.length),u16(entries.length),u32(cSize),u32(offset),u16(0));
+  var total=offset+cSize+eocd.length,out=new Uint8Array(total),p=0;
+  locals.forEach(function(b){out.set(b,p);p+=b.length});
+  centrals.forEach(function(b){out.set(b,p);p+=b.length});
+  out.set(eocd,p);
+  return new Blob([out],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function xmlEsc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function createDocxBlob(title,contentText){
+  var paras=contentText.split(/\r?\n/).map(function(line){
+    var isHead=/^(\d+\.\s+[A-Z ]+|PROJECT BRIEF|DELIVERABLES CHECKLIST|QUESTIONS FOR THE CLIENT|READINESS SCORE)/.test(line);
+    var rPr=isHead?'<w:rPr><w:b/><w:color w:val="0F1D36"/></w:rPr>':"";
+    return'<w:p><w:r>'+rPr+'<w:t xml:space="preserve">'+xmlEsc(line)+'</w:t></w:r></w:p>';
+  }).join("");
+  var docXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+    +'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+    +'<w:p><w:r><w:rPr><w:b/><w:sz w:val="32"/><w:color w:val="1B8F7F"/></w:rPr><w:t>'+xmlEsc(title)+'</w:t></w:r></w:p>'
+    +paras+'<w:sectPr/></w:body></w:document>';
+  return buildZip([
+    {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+    {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+    {name:"word/_rels/document.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>'},
+    {name:"word/document.xml",data:docXml}
+  ]);
+}
+function triggerDownload(blob,filename){
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},1500);
+}
+
+/* ===== Text Formatters ===== */
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
 function store(a){try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){toast("Could not save: browser storage is unavailable");return false}}
 function lines(a,f){return a.length?a.map(f):["- None."]}
 function tbc(c,note){return c?"\u201C"+c.ev+"\u201D (client wording)"+(note||""):"To be confirmed"}
+
 function briefText(){
-var T=S.text,L=[],dc=S.conf.filter(function(c){return c.cat==="del"})[0];
-var dl=S.conf.filter(function(c){return c.cat==="deadline"})[0],bd=S.conf.filter(function(c){return c.cat==="budget"})[0],ct=S.conf.filter(function(c){return c.cat==="content"})[0];
-var vt=S.un.filter(function(u){return u.why==="No actual date was given."}).map(function(u){return"\u201C"+u.w+"\u201D"});
-var ov=dc?"The client has asked for "+art(dc.ev)+" "+dc.ev.toLowerCase()+". Vague wording is listed as unclear and anything not mentioned is listed as missing.":"The request does not say clearly what should be delivered. See missing information below.";
-L.push("PROJECT BRIEF (DRAFT)","Prepared "+new Date().toLocaleDateString(),"","1. PROJECT OVERVIEW",ov,"","2. ORIGINAL CLIENT REQUEST","\u201C"+T.trim()+"\u201D","","3. CONFIRMED REQUIREMENTS (stated by the client)");
-lines(S.conf,function(c){return"- "+c.t+" | client said: \u201C"+c.ev+"\u201D"}).forEach(function(x){L.push(x)});
-L.push("","4. UNCLEAR REQUIREMENTS (need a definition)");lines(S.un,function(u){return"- \u201C"+u.w+"\u201D: "+u.why}).forEach(function(x){L.push(x)});
-L.push("","5. MISSING INFORMATION (not mentioned by the client)");lines(S.mi,function(x){return"- "+x.label}).forEach(function(x){L.push(x)});
-L.push("","6. PROJECT DELIVERABLES");lines(S.ck,function(c){return"- "+c.t}).forEach(function(x){L.push(x)});
-L.push("","7. TIMELINE AND DEADLINES",tbc(dl,vt.length?". Vague timing words used: "+vt.join(", ")+". Exact date to be confirmed.":""),"","8. BUDGET INFORMATION",tbc(bd),"","9. CLIENT RESPONSIBILITIES",ct?tbc(ct):"To be confirmed (who provides content, images and logo has not been stated).","","10. PENDING DECISIONS");
-var hi=S.qs.filter(function(q){return q.p==="HIGH"});lines(hi,function(q){return"- "+q.q}).forEach(function(x){L.push(x)});
-L.push("","Note: every confirmed item points to the client\u2019s own words. Nothing has been assumed.");return L.join("\n")}
+  var T=S.text,L=[],dc=S.conf.filter(function(c){return c.cat==="del"})[0];
+  var dl=S.conf.filter(function(c){return c.cat==="deadline"})[0],bd=S.conf.filter(function(c){return c.cat==="budget"})[0],ct=S.conf.filter(function(c){return c.cat==="content"})[0];
+  var vt=S.un.filter(function(u){return u.why==="No actual date was given."}).map(function(u){return"\u201C"+u.w+"\u201D"});
+  var ov=dc?"The client has asked for "+art(dc.ev)+" "+dc.ev.toLowerCase()+". Vague wording is listed as unclear and anything not mentioned is listed as missing.":"The request does not say clearly what should be delivered. See missing information below.";
+  L.push("PROJECT BRIEF (DRAFT)","Prepared "+new Date().toLocaleDateString(),"","1. PROJECT OVERVIEW",ov,"","2. ORIGINAL CLIENT REQUEST","\u201C"+T.trim()+"\u201D","","3. CONFIRMED REQUIREMENTS (stated by the client)");
+  lines(S.conf,function(c){return"- "+c.t+" | client said: \u201C"+c.ev+"\u201D"}).forEach(function(x){L.push(x)});
+  L.push("","4. UNCLEAR REQUIREMENTS (need a definition)");lines(S.un,function(u){return"- \u201C"+u.w+"\u201D: "+u.why}).forEach(function(x){L.push(x)});
+  L.push("","5. MISSING INFORMATION (not mentioned by the client)");lines(S.mi,function(x){return"- "+x.label}).forEach(function(x){L.push(x)});
+  L.push("","6. PROJECT DELIVERABLES");lines(S.ck,function(c){return"- "+c.t}).forEach(function(x){L.push(x)});
+  L.push("","7. TIMELINE AND DEADLINES",tbc(dl,vt.length?". Vague timing words used: "+vt.join(", ")+". Exact date to be confirmed.":""),"","8. BUDGET INFORMATION",tbc(bd),"","9. CLIENT RESPONSIBILITIES",ct?tbc(ct):"To be confirmed (who provides content, images and logo has not been stated).","","10. PENDING DECISIONS");
+  var hi=S.qs.filter(function(q){return q.p==="HIGH"});lines(hi,function(q){return"- "+q.q}).forEach(function(x){L.push(x)});
+  L.push("","Note: every confirmed item points to the client\u2019s own words. Nothing has been assumed.");
+  return L.join("\n");
+}
 function ckText(){return S.ck.map(function(c){return"["+(c.d?"x":" ")+"] "+c.t}).join("\n")}
 function qText(){return S.qs.map(function(q,i){return(i+1)+". ["+PL[q.p]+"] "+q.q}).join("\n")}
+function readinessText(){
+  if(!S.readiness)return"";
+  var r=S.readiness;
+  return"READINESS SCORE: "+r.score+"% ("+r.tier+")\n"+r.categories.map(function(c){return"- "+c.name+": "+c.score+"/"+c.max}).join("\n");
+}
+function fullReportText(){
+  var b=$("brief").value||briefText();
+  return b+"\n\n"+readinessText()+"\n\nDELIVERABLES CHECKLIST\n"+ckText()+"\n\nQUESTIONS FOR THE CLIENT\n"+qText();
+}
 function emailText(){
-var o=["Subject: Questions before we start your project","","Hi [Client name],","","Thank you for sharing your requirements. To make sure I deliver exactly what you need, could you please answer the questions below?",""];
-["HIGH","MED","LOW"].forEach(function(p){var g=S.qs.filter(function(q){return q.p===p});if(!g.length)return;o.push(PL[p]+" priority");g.forEach(function(q,i){o.push((i+1)+". "+q.q)});o.push("")});
-o.push("Once I have your answers I will send a confirmed project brief for your approval before any work begins.","","Best regards,","[Your name]");return o.join("\n")}
+  var o=["Subject: Questions before we start your project","","Hi [Client name],","","Thank you for sharing your requirements. To make sure I deliver exactly what you need, could you please answer the questions below?",""];
+  ["HIGH","MED","LOW"].forEach(function(p){
+    var g=S.qs.filter(function(q){return q.p===p});if(!g.length)return;
+    o.push(PL[p]+" priority");g.forEach(function(q,i){o.push((i+1)+". "+q.q)});o.push("");
+  });
+  o.push("Once I have your answers I will send a confirmed project brief for your approval before any work begins.","","Best regards,","[Your name]");
+  return o.join("\n");
+}
+
+/* ===== Renderers ===== */
+function drawReadiness(){
+  if(!S.readiness){
+    $("readinessEmpty").hidden=false;$("readinessDash").hidden=true;$("engineBadge").hidden=true;return;
+  }
+  var r=S.readiness;
+  $("readinessEmpty").hidden=true;$("readinessDash").hidden=false;
+  $("engineBadge").hidden=false;
+  $("engineBadge").className="engine-badge"+(S.fallbackUsed?" fb":"");
+  $("engineBadge").textContent=S.engine||"Rule-based";
+
+  var circ=2*Math.PI*50,offset=circ*(1-r.score/100);
+  var fg=$("gaugeFg");
+  fg.style.strokeDashoffset=offset.toFixed(2);
+  var cls=r.score>=80?"high":r.score>=50?"mod":"low";
+  fg.style.stroke=cls==="high"?"var(--teal)":cls==="mod"?"var(--amber)":"var(--red)";
+  $("gaugePct").textContent=r.score+"%";
+  $("tierPill").className="tier-pill "+cls;
+  $("tierPill").textContent=r.tier;
+  $("readyHeadline").textContent=r.headline;
+  $("readySub").textContent=r.summary;
+  $("rSumC").textContent=S.conf.length+" Confirmed";
+  $("rSumU").textContent=S.un.length+" Unclear";
+  $("rSumM").textContent=S.mi.length+" Missing";
+
+  $("readyBars").innerHTML=r.categories.map(function(c){
+    var pct=c.max?Math.round((c.score/c.max)*100):0;
+    var bcls=pct>=70?"":pct>=40?" mod":" low";
+    return'<div class="r-row"><div class="r-head"><span>'+esc(c.name)+'</span><span class="r-score">'+c.score+'/'+c.max+'</span></div>'
+      +'<div class="r-track"><div class="r-fill'+bcls+'" style="width:'+pct+'%"></div></div>'
+      +(c.note?'<span class="r-note">'+esc(c.note)+'</span>':'')+'</div>';
+  }).join("");
+}
+
 function drawCk(){
-$("ck").innerHTML=S.ck.length?S.ck.map(function(c,i){return'<div class="it'+(c.d?" done":"")+'"><input type="checkbox" data-ck="'+i+'"'+(c.d?" checked":"")+' aria-label="Mark done"><input type="text" data-ct="'+i+'" value="'+esc(c.t)+'" aria-label="Task"><button class="sm d" data-cd="'+i+'" aria-label="Delete task">\u00D7</button></div>'}).join(""):'<p class="hint">No tasks yet. Add one below.</p>';
-var n=S.ck.length,d=S.ck.filter(function(c){return c.d}).length,p=n?Math.round(d/n*100):0;
-$("pc").textContent=d+" of "+n+" completed";$("pp").textContent=p+"%";$("pb").style.width=p+"%"}
+  $("ck").innerHTML=S.ck.length?S.ck.map(function(c,i){
+    return'<div class="it'+(c.d?" done":"")+'"><input type="checkbox" data-ck="'+i+'"'+(c.d?" checked":"")+' aria-label="Mark done">'
+      +'<textarea rows="1" class="auto-ta" data-ct="'+i+'" aria-label="Task">'+esc(c.t)+'</textarea>'
+      +'<button type="button" class="sm d" data-cd="'+i+'" aria-label="Delete task">&times;</button></div>';
+  }).join(""):'<p class="hint">No tasks yet. Add one below.</p>';
+  $("ck").querySelectorAll(".auto-ta").forEach(autoResize);
+  var n=S.ck.length,d=S.ck.filter(function(c){return c.d}).length,p=n?Math.round(d/n*100):0;
+  $("pc").textContent=d+" of "+n+" completed";$("pp").textContent=p+"%";$("pb").style.width=p+"%";
+}
+
 function drawQ(){
-$("qs").innerHTML=S.qs.length?S.qs.map(function(q,i){return'<div class="it q '+q.p+'"><select data-qp="'+i+'" aria-label="Priority">'+["HIGH","MED","LOW"].map(function(p){return'<option value="'+p+'"'+(p===q.p?" selected":"")+">"+PL[p]+"</option>"}).join("")+'</select><input type="text" data-qt="'+i+'" value="'+esc(q.q)+'" aria-label="Question"><button class="sm d" data-qd="'+i+'" aria-label="Delete question">\u00D7</button></div>'}).join(""):'<p class="hint">No questions yet. Add one below.</p>'}
+  $("qs").innerHTML=S.qs.length?S.qs.map(function(q,i){
+    var opts=["HIGH","MED","LOW"].map(function(p){return'<option value="'+p+'"'+(p===q.p?" selected":"")+'>'+PL[p]+'</option>'}).join("");
+    return'<div class="it q '+q.p+'"><div class="q-meta"><span class="prio-badge '+q.p+'">'+PL[q.p]+'</span>'
+      +'<select data-qp="'+i+'" aria-label="Priority">'+opts+'</select></div>'
+      +'<textarea rows="1" class="auto-ta" data-qt="'+i+'" aria-label="Question">'+esc(q.q)+'</textarea>'
+      +'<button type="button" class="sm d" data-qd="'+i+'" aria-label="Delete question">&times;</button></div>';
+  }).join(""):'<p class="hint">No questions yet. Add one below.</p>';
+  $("qs").querySelectorAll(".auto-ta").forEach(autoResize);
+}
+
 function draw(){
-$("nc").textContent=S.conf.length;$("nu").textContent=S.un.length;$("nm").textContent=S.mi.length;
-$("orig").innerHTML=marked(S.text,S.ranges);
-var c=S.conf.map(function(x){return"<li><b>"+esc(x.t)+"</b><q>\u201C"+esc(x.ev)+"\u201D</q><small>Meaning: "+esc(MEAN[x.cat]||"Stated by the client.")+"</small></li>"}).join("")||"<li>Nothing explicit found.</li>";
-var u=S.un.map(function(x){return"<li><b>\u201C"+esc(x.w)+"\u201D</b><q>Client said: \u201C"+esc(x.w)+"\u201D</q><small>Why unclear: "+esc(x.why)+"</small></li>"}).join("")||"<li>No vague wording found.</li>";
-var mm=S.mi.map(function(x){var f=MISS.filter(function(k){return k.label===x.label})[0];return"<li><b>"+esc(x.label)+"</b><small>Needed before starting: "+esc(f?f.q:"What exactly should be built or delivered?")+"</small></li>"}).join("")||"<li>Nothing missing.</li>";
-$("cols").innerHTML='<div class="col c"><h4>A. Confirmed requirements</h4><ul>'+c+'</ul></div><div class="col u"><h4>B. Unclear requirements</h4><ul>'+u+'</ul></div><div class="col m"><h4>C. Missing information</h4><ul>'+mm+"</ul></div>";
-var TG={confirmed:["c","Clear"],mixed:["u","Partly clear"],unclear:["u","Vague"],vague:["m","Too vague"]};
-function qt(w){return"\u201C"+w+"\u201D"}
-$("heard").innerHTML=S.sents.filter(function(x){return x.st!=="skip"}).map(function(x){var t=TG[x.st],n;
-if(x.st==="vague")n="Nothing concrete to build from. A question about it is in the list.";
-else if(x.st==="confirmed")n="Concrete detail: "+x.cw.map(qt).join(", ");
-else n=(x.cw.length?"Concrete: "+x.cw.map(qt).join(", ")+". ":"")+"Vague: "+x.uw.map(qt).join(", ");
-return'<div class="hd"><span class="tag '+t[0]+'">'+t[1]+'</span><div><i>\u201C'+esc(x.s)+'\u201D</i><small>'+esc(n)+"</small></div></div>"}).join("");
-$("brief").value=S.brief!=null?S.brief:(S.brief=briefText());$("email").value=S.email||"";drawCk();drawQ();$("res").hidden=false}
+  drawReadiness();
+  $("nc").textContent=S.conf.length;$("nu").textContent=S.un.length;$("nm").textContent=S.mi.length;
+  $("orig").innerHTML=marked(S.text,S.ranges);
+
+  var cHtml=S.conf.map(function(x){
+    return'<li><b>'+esc(x.t)+'</b><div class="ev-quote">Client said: \u201C'+esc(x.ev)+'\u201D</div><small>'+esc(MEAN[x.cat]||"Explicitly stated by the client.")+'</small></li>';
+  }).join("")||'<li><small>Nothing explicit found.</small></li>';
+
+  var uHtml=S.un.map(function(x){
+    return'<li><b>\u201C'+esc(x.w)+'\u201D</b><div class="ev-quote">Client said: \u201C'+esc(x.w)+'\u201D</div><small>Why unclear: '+esc(x.why)+'</small></li>';
+  }).join("")||'<li><small>No vague wording found.</small></li>';
+
+  var mHtml=S.mi.map(function(x){
+    var f=MISS.filter(function(k){return k.label===x.label})[0];
+    return'<li><b>'+esc(x.label)+'</b><small>Ask before starting: '+esc(f?f.q:"What exactly should be built or delivered?")+'</small></li>';
+  }).join("")||'<li><small>Nothing missing.</small></li>';
+
+  $("cols").innerHTML=''
+    +'<div class="col c"><div class="col-head"><h4>A. Confirmed</h4><span class="col-cnt">'+S.conf.length+'</span></div><ul>'+cHtml+'</ul></div>'
+    +'<div class="col u"><div class="col-head"><h4>B. Unclear</h4><span class="col-cnt">'+S.un.length+'</span></div><ul>'+uHtml+'</ul></div>'
+    +'<div class="col m"><div class="col-head"><h4>C. Missing</h4><span class="col-cnt">'+S.mi.length+'</span></div><ul>'+mHtml+'</ul></div>';
+
+  var TG={confirmed:["c","Clear"],mixed:["u","Partly clear"],unclear:["u","Vague"],vague:["m","Too vague"]};
+  function qt(w){return"\u201C"+w+"\u201D"}
+  $("heard").innerHTML=S.sents.filter(function(x){return x.st!=="skip"}).map(function(x){
+    var t=TG[x.st]||["u","Note"],n="";
+    if(x.st==="vague")n="Nothing concrete to build from. A question about it is in the list.";
+    else if(x.st==="confirmed")n="Concrete detail: "+(x.cw||[]).map(qt).join(", ");
+    else n=((x.cw&&x.cw.length)?"Concrete: "+x.cw.map(qt).join(", ")+". ":"")+"Vague: "+(x.uw||[]).map(qt).join(", ");
+    return'<div class="hd"><span class="tag '+t[0]+'">'+t[1]+'</span><div><i>\u201C'+esc(x.s)+'\u201D</i><small>'+esc(n)+'</small></div></div>';
+  }).join("")||'<p class="hint">No sentences parsed.</p>';
+
+  $("brief").value=S.brief!=null?S.brief:(S.brief=briefText());
+  $("email").value=S.email||"";
+  $("res").hidden=false;
+  drawCk();drawQ();
+  displayAI(S.aiAnalysis);
+  requestAnimationFrame(function(){document.querySelectorAll(".auto-ta").forEach(autoResize)});
+  $("cmpUseCurr").disabled=!S.text;
+}
+
+
+function displayAI(ai){
+  var result = $("aiResults");
+
+  if (!ai || typeof ai !== "object") {
+    result.hidden = true;
+    return;
+  }
+
+  $("aiSummary").textContent = ai.summary || "No summary available.";
+
+  // Confirmed requirements
+  var confirmed = Array.isArray(ai.confirmedRequirements)
+    ? ai.confirmedRequirements : [];
+
+  $("aiConfirmed").innerHTML = confirmed.length
+    ? confirmed.map(function(value){
+        var label = typeof value === "string"
+          ? value
+          : value.label || value.text || value.title || "";
+        return label ? "<li>" + esc(label) + "</li>" : "";
+      }).filter(Boolean).join("")
+    : "<li>None identified.</li>";
+
+  // Unclear points
+  var unclear = Array.isArray(ai.unclearPoints)
+    ? ai.unclearPoints : [];
+
+  $("aiUnclear").innerHTML = unclear.length
+    ? unclear.map(function(value){
+        var phrase = typeof value === "string"
+          ? value
+          : value.phrase || value.word || value.w || "";
+        var reason = typeof value === "object" && value
+          ? value.reason || value.why || "Needs clarification."
+          : "Needs clarification.";
+
+        if (!phrase && !reason) return "";
+
+        return "<li><b>" + esc(phrase) +
+          "</b><br><small>" + esc(reason) + "</small></li>";
+      }).filter(Boolean).join("")
+    : "<li>None identified.</li>";
+
+  // Missing information
+  var missing = Array.isArray(ai.missingInformation)
+    ? ai.missingInformation : [];
+
+  $("aiMissing").innerHTML = missing.length
+    ? missing.map(function(value){
+        var label = typeof value === "string"
+          ? value
+          : value.label || value.topic || value.name || "";
+        return label ? "<li>" + esc(label) + "</li>" : "";
+      }).filter(Boolean).join("")
+    : "<li>None identified.</li>";
+
+  // Questions for the client
+  var questions = Array.isArray(ai.clientQuestions)
+    ? ai.clientQuestions : [];
+
+  $("aiQuestions").innerHTML = questions.length
+    ? questions.map(function(value){
+        var question = typeof value === "string"
+          ? value
+          : value.q || value.question || value.text || "";
+
+        var priority = typeof value === "object" && value
+          ? value.p || value.priority || ""
+          : "";
+
+        if (!question) return "";
+
+        return "<li>" +
+          (priority ? "<b>[" + esc(priority) + "]</b> " : "") +
+          esc(question) + "</li>";
+      }).filter(Boolean).join("")
+    : "<li>None identified.</li>";
+
+  result.hidden = false;
+}
+
 function mkTitle(t,w){var s=t.trim().replace(/\s+/g," ");return cap(w||"project")+": "+s.slice(0,34)+(s.length>34?"\u2026":"")}
+
 function run(){
-var el=$("inp"),t=el.value,b=$("go");
-if(!t.trim()){$("msg").innerHTML='<span class="err">The request is empty. Paste a client request before analysing.</span>';el.focus();return}
-if(t.trim().split(/\s+/).filter(Boolean).length<3){$("msg").innerHTML='<span class="err">Please paste a client request of at least a few words.</span>';el.focus();return}
-$("msg").textContent="";b.disabled=true;b.classList.add("ld");$("gol").textContent="Analysing\u2026";
-setTimeout(function(){
-try{var a=analyse(t);
-S={text:t,conf:a.conf,un:a.un,mi:a.mi,ck:a.ck,qs:a.qs,ranges:a.ranges,sents:a.sents,id:null,title:mkTitle(t,a.delw),brief:null,email:""};draw();
-$("res").scrollIntoView({behavior:"smooth",block:"start"});toast("Analysis complete")}
-catch(e){$("msg").innerHTML='<span class="err">Something went wrong while analysing. Please check the text and try again.</span>'}
-b.disabled=false;b.classList.remove("ld");$("gol").textContent="Analyse Request"},650)}
+  var el=$("inp"),t=el.value,b=$("go");
+  if(!t.trim()){showAlert("msg","The request is empty. Paste a client request before analysing.","errb");el.focus();return}
+  if(t.trim().split(/\s+/).filter(Boolean).length<3){showAlert("msg","Please paste a client request of at least 3 words.","errb");el.focus();return}
+  showAlert("msg","");b.disabled=true;b.classList.add("ld");$("gol").textContent="Analysing\u2026";$("analyzeLoader").hidden=false;
+
+  apiAnalyze(t).then(function(a){
+    S={text:t,conf:a.conf,un:a.un,mi:a.mi,ck:a.ck,qs:a.qs,ranges:a.ranges,sents:a.sents,readiness:a.readiness,engine:a.engine,fallbackUsed:a.fallbackUsed,aiAnalysis:a.aiAnalysis,id:null,title:mkTitle(t,a.delw),brief:a.brief,email:""};
+    draw();
+    if(a.fallbackUsed)showAlert("resBanner","Flask backend was unreachable \u2014 analysed locally using BriefReady\u2019s rule-based fallback.","warn");
+    else showAlert("resBanner","Analysis complete using "+a.engine+". Readiness Score: "+a.readiness.score+"%.","ok");
+    $("readiness").scrollIntoView({behavior:"smooth",block:"start"});
+    toast("Analysis complete ("+a.readiness.score+"% readiness)");
+  }).catch(function(err){
+    showAlert("msg",(err&&err.message)||"Something went wrong while analysing. Please check the text and try again.","errb");
+  }).finally(function(){
+    b.disabled=false;b.classList.remove("ld");$("gol").textContent="Analyse Request";$("analyzeLoader").hidden=true;
+  });
+}
+
+function runCompare(){
+  var oEl=$("cmpOrig"),rEl=$("cmpRev"),origT=oEl.value,revT=rEl.value,b=$("cmpGo");
+  if(!origT.trim()||origT.trim().split(/\s+/).filter(Boolean).length<3){
+    showAlert("cmpMsg","Please enter an Original Request of at least 3 words.","errb");oEl.focus();return;
+  }
+  if(!revT.trim()||revT.trim().split(/\s+/).filter(Boolean).length<3){
+    showAlert("cmpMsg","Please enter a Revised Request of at least 3 words.","errb");rEl.focus();return;
+  }
+  showAlert("cmpMsg","");b.disabled=true;b.classList.add("ld");$("cmpGoLbl").textContent="Comparing\u2026";$("cmpLoader").hidden=false;
+
+  apiCompare(origT,revT).then(function(c){
+    $("cmpScoreA").textContent=c.original_readiness+"%";
+    $("cmpScoreB").textContent=c.revised_readiness+"%";
+    var db=$("cmpDeltaBadge");
+    db.textContent=(c.delta>0?"+":"")+c.delta+"% change";
+    db.className="delta-badge "+(c.delta>0?"up":c.delta<0?"down":"flat");
+    $("cmpEngineBadge").className="engine-badge"+(c.fallbackUsed?" fb":"");
+    $("cmpEngineBadge").textContent=c.engine;
+
+    $("cAddN").textContent=c.added.length;
+    $("cResN").textContent=c.resolved.length;
+    $("cUncN").textContent=c.unchanged.length;
+    $("cMisN").textContent=c.still_missing.length;
+
+    function listItems(arr,emptyMsg){
+      return arr.length?arr.map(function(x){return"<li>"+esc(typeof x==="string"?x:(x.label||x.text||JSON.stringify(x)))+"</li>"}).join(""):"<li><small>"+esc(emptyMsg)+"</small></li>";
+    }
+    $("cmpGrid").innerHTML=''
+      +'<div class="cmp-card added"><h4>Added Information ('+c.added.length+')</h4><ul>'+listItems(c.added,"No new confirmed items added.")+'</ul></div>'
+      +'<div class="cmp-card resolved"><h4>Resolved Gaps &amp; Clarified Words ('+c.resolved.length+')</h4><ul>'+listItems(c.resolved,"No previous gaps were resolved.")+'</ul></div>'
+      +'<div class="cmp-card unchanged"><h4>Unchanged Items ('+c.unchanged.length+')</h4><ul>'+listItems(c.unchanged,"Nothing stayed unchanged.")+'</ul></div>'
+      +'<div class="cmp-card missing"><h4>Still Missing ('+c.still_missing.length+')</h4><ul>'+listItems(c.still_missing,"All tracked decisions are covered.")+'</ul></div>';
+
+    $("cmpRes").hidden=false;
+    if(c.fallbackUsed)showAlert("cmpMsg","Flask backend unreachable \u2014 comparison computed locally using rule-based fallback.","warn");
+    toast("Comparison ready ("+(c.delta>0?"+":"")+c.delta+"% readiness change)");
+  }).catch(function(err){
+    showAlert("cmpMsg",(err&&err.message)||"Comparison failed. Please check both requests.","errb");
+  }).finally(function(){
+    b.disabled=false;b.classList.remove("ld");$("cmpGoLbl").textContent="Compare Requests";$("cmpLoader").hidden=true;
+  });
+}
+
+/* ===== Export PDF & DOCX ===== */
+function getExportData(){
+  var scope=$("exportScope").value;
+  var title="BriefReady \u2013 "+(scope==="full"?"Full Project Report":scope==="brief"?"Project Brief":scope==="checklist"?"Deliverables Checklist":"Client Questions");
+  var body=scope==="full"?fullReportText():scope==="brief"?($("brief").value||briefText()):scope==="checklist"?("DELIVERABLES CHECKLIST ("+$("pc").textContent+")\n"+ckText()):("QUESTIONS FOR THE CLIENT\n"+qText());
+  return{scope:scope,title:title,body:body,payload:{
+    scope:scope,title:S.title||title,text:S.text,brief:$("brief").value||briefText(),
+    checklist:S.ck,questions:S.qs,readiness:S.readiness,confirmed:S.conf,unclear:S.un,missing:S.mi
+  }};
+}
+
+
+function handleExport(fmt){
+  if(!S.text){
+    toast("Analyse a request first before exporting");
+    return;
+  }
+
+  var btn=fmt==="pdf"?$("expPdf"):$("expDocx");
+  var lbl=fmt==="pdf"?$("expPdfLbl"):$("expDocxLbl");
+  var origLbl=fmt==="pdf"?"Download PDF":"Download DOCX";
+  var ex=getExportData();
+
+  btn.disabled=true;
+  btn.classList.add("ld");
+  lbl.textContent="Generating\u2026";
+  showAlert("expMsg","");
+
+  var base=getApiBase();
+
+  var canTryApi=!( /github\.io$/i.test(location.hostname) && !base );
+
+  var exportEndpoint=fmt==="pdf"
+    ? "/api/export-pdf"
+    : "/api/export-docx";
+
+  var req=canTryApi
+    ? fetchTimeout((base||"")+exportEndpoint,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          brief:ex.body,
+          title:ex.title
+        })
+      },15000).then(function(r){
+        if(!r.ok)throw new Error("Server returned "+r.status);
+
+        var ct=(r.headers.get("content-type")||"").toLowerCase();
+
+        if(ct.indexOf("text/html")>=0 ||
+           ct.indexOf("application/json")>=0){
+          throw new Error("Non-binary response");
+        }
+
+        return r.blob();
+      })
+    :Promise.reject(new Error("offline"));
+
+  req.then(function(blob){
+    if(!blob||blob.size<100)throw new Error("Empty export file");
+
+    triggerDownload(blob,"briefready-"+ex.scope+"."+fmt);
+    showAlert("expMsg",fmt.toUpperCase()+" downloaded from Flask server.","ok");
+    toast(fmt.toUpperCase()+" downloaded");
+
+  }).catch(function(){
+    if(fmt==="pdf"){
+      var p=$("printArea");
+      p.innerHTML="";
+
+      var h=document.createElement("h1");
+      h.textContent=ex.title;
+
+      var sub=document.createElement("div");
+      sub.className="p-sub";
+      sub.textContent="Generated by BriefReady on "+
+        new Date().toLocaleDateString()+
+        (S.readiness?" · Readiness: "+S.readiness.score+"%":"");
+
+      var pre=document.createElement("pre");
+      pre.textContent=ex.body;
+
+      p.appendChild(h);
+      p.appendChild(sub);
+      p.appendChild(pre);
+
+      showAlert("expMsg","Flask PDF endpoint offline — opened browser print dialog. Choose “Save as PDF”.","warn");
+      setTimeout(function(){window.print()},350);
+
+    }else{
+      var docxBlob=createDocxBlob(ex.title,ex.body);
+      triggerDownload(docxBlob,"briefready-"+ex.scope+".docx");
+      showAlert("expMsg","Flask DOCX endpoint offline — downloaded browser-generated .docx document.","warn");
+      toast("DOCX downloaded (offline generator)");
+    }
+
+  }).finally(function(){
+    btn.disabled=false;
+    btn.classList.remove("ld");
+    lbl.textContent=origLbl;
+  });
+}
+/* ===== Utilities & Persistence ===== */
 function copy(txt,label){
-function done(){toast(label+" copied")}
-function fb(){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);ok?done():toast("Copy blocked. Select the text and copy manually.")}
-try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb()}catch(e){fb()}}
-function count(){var n=$("inp").value.length,c=$("cnt");c.textContent=n+" / 5000"+(n>=5000?" (limit reached)":"");c.className="hint cnt"+(n>=4800?" w":"")}
+  function done(){toast(label+" copied")}
+  function fb(){var t=document.createElement("textarea");t.value=txt;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);ok?done():toast("Copy blocked. Select the text and copy manually.")}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb()}catch(e){fb()}
+}
+function count(){
+  var val=$("inp").value,n=val.length,w=val.trim()?val.trim().split(/\s+/).filter(Boolean).length:0;
+  var c=$("cnt");
+  c.textContent=w+" word"+(w===1?"":"s")+" \u00B7 "+n+" / 5000 chars"+(n>=5000?" (limit reached)":"");
+  c.className="hint cnt"+(n>=4800?" w":"");
+}
+function countCmp(){
+  $("cmpOrigCnt").textContent=$("cmpOrig").value.length+" / 5000";
+  $("cmpRevCnt").textContent=$("cmpRev").value.length+" / 5000";
+}
 function saveProject(){
-if(!S.text){toast("Analyse a request first");return}
-S.brief=$("brief").value;S.email=$("email").value;
-var a=load(),id=S.id||String(Date.now()),rec=JSON.parse(JSON.stringify(S));rec.id=id;rec.date=new Date().toISOString();S.id=id;
-var i=a.map(function(x){return x.id}).indexOf(id);if(i>=0){a[i]=rec}else a.unshift(rec);
-if(store(a)){renderH();toast("Project saved to history")}}
+  if(!S.text){toast("Analyse a request first");return}
+  S.brief=$("brief").value;S.email=$("email").value;
+  var a=load(),id=S.id||String(Date.now()),rec=JSON.parse(JSON.stringify(S));rec.id=id;rec.date=new Date().toISOString();S.id=id;
+  var i=a.map(function(x){return x.id}).indexOf(id);if(i>=0){a[i]=rec}else a.unshift(rec);
+  if(store(a)){renderH();toast("Project saved to history")}
+}
 function renderH(){
-var a=load();$("hc").textContent=a.length;
-$("hist").innerHTML=a.length?a.map(function(p){return'<div class="card"><b>'+esc(p.title)+'</b><span class="hint">'+esc(new Date(p.date).toLocaleString())+'</span><span class="hint">'+p.conf.length+' confirmed &middot; '+p.un.length+' unclear &middot; '+p.mi.length+' missing</span><div class="row" style="margin-top:6px"><button class="sm p" data-open="'+esc(p.id)+'">Open</button><button class="sm d" data-del="'+esc(p.id)+'">Delete</button></div></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">No saved projects yet. Analyse a request and press Save project.</div>'}
+  var a=load();$("hc").textContent=a.length;
+  $("hist").innerHTML=a.length?a.map(function(p){
+    var rs=p.readiness&&typeof p.readiness.score==="number"?p.readiness.score:null;
+    return'<div class="card"><div class="bar" style="margin:0"><b>'+esc(p.title)+'</b>'+(rs!==null?'<span class="tag '+(rs>=80?"c":rs>=50?"u":"m")+'">'+rs+'% Ready</span>':'')+'</div>'
+      +'<span class="hint">'+esc(new Date(p.date).toLocaleString())+'</span>'
+      +'<span class="hint">'+p.conf.length+' confirmed &middot; '+p.un.length+' unclear &middot; '+p.mi.length+' missing</span>'
+      +'<div class="row" style="margin-top:6px"><button type="button" class="sm p" data-open="'+esc(p.id)+'">Open</button><button type="button" class="sm d" data-del="'+esc(p.id)+'">Delete</button></div></div>';
+  }).join(""):'<div class="empty" style="grid-column:1/-1">No saved projects yet. Analyse a request and press Save project.</div>';
+}
 function setTheme(t){document.documentElement.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"Light mode":"Dark mode";try{localStorage.setItem(TK,t)}catch(e){}}
 function go(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
 function fill(i){$("inp").value=EX[i];count();run()}
-var DEMO="I need a modern website for my business. It should look attractive and work on mobile. Add payment options and some other features. I need it soon.";
 
+/* ===== Event Listeners ===== */
 $("go").onclick=run;
-$("clr").onclick=function(){$("inp").value="";count();$("res").hidden=true;$("msg").textContent="";S={text:"",conf:[],un:[],mi:[],ck:[],qs:[]};toast("Cleared");$("inp").focus()};
+$("clr").onclick=function(){
+  $("inp").value="";count();$("res").hidden=true;showAlert("msg","");
+  S={text:"",conf:[],un:[],mi:[],ck:[],qs:[],ranges:[],sents:[],readiness:null,engine:"local",fallbackUsed:false,aiAnalysis:null,id:null,title:"",brief:null,email:""};
+  drawReadiness();$("cmpUseCurr").disabled=true;toast("Cleared");$("inp").focus();
+};
 $("inp").addEventListener("input",count);
+$("cmpOrig").addEventListener("input",countCmp);
+$("cmpRev").addEventListener("input",countCmp);
+
 document.querySelectorAll("[data-ex]").forEach(function(b){b.onclick=function(){fill(+b.getAttribute("data-ex"))}});
-$("start").onclick=function(){go("analyse");setTimeout(function(){$("inp").focus()},500)};
-$("demo").onclick=function(){$("inp").value=DEMO;count();go("analyse");toast("Demo request loaded");setTimeout(run,500)};
+$("readyDemoBtn").onclick=function(){fill(1)};
+$("start").onclick=function(){go("analyse");setTimeout(function(){$("inp").focus()},450)};
+$("demo").onclick=function(){$("inp").value=DEMO;count();go("analyse");toast("Demo request loaded");setTimeout(run,450)};
+
 $("burger").onclick=function(){var o=$("links").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)};
-$("links").addEventListener("click",function(e){if(e.target.closest("a"))$("links").classList.remove("open")});
+$("links").addEventListener("click",function(e){
+  var a=e.target.closest("a.nav-link");
+  if(a){
+    $("links").classList.remove("open");$("burger").setAttribute("aria-expanded","false");
+    document.querySelectorAll("a.nav-link").forEach(function(l){l.classList.remove("active")});
+    a.classList.add("active");
+  }
+});
 $("theme").onclick=function(){setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark")};
+
+$("apiPill").onclick=function(){
+  var bar=$("apiBar");bar.hidden=!bar.hidden;
+  if(!bar.hidden){try{$("apiUrlInput").value=localStorage.getItem(AK)||getApiBase()}catch(e){}}
+};
+$("apiSaveBtn").onclick=function(){
+  var v=$("apiUrlInput").value.trim().replace(/\/+$/,"");
+  try{localStorage.setItem(AK,v)}catch(e){}
+  checkApiHealth(true);
+};
+$("apiResetBtn").onclick=function(){
+  try{localStorage.removeItem(AK)}catch(e){}
+  $("apiUrlInput").value=getApiBase();
+  checkApiHealth(true);
+};
+
+document.querySelectorAll("[data-close]").forEach(function(btn){
+  btn.onclick=function(){showAlert(btn.getAttribute("data-close"),"")};
+});
+
 $("brief").addEventListener("input",function(){S.brief=$("brief").value});
 $("email").addEventListener("input",function(){S.email=$("email").value});
 $("cpBrief").onclick=function(){copy($("brief").value,"Brief")};
 $("saveB").onclick=saveProject;$("saveP").onclick=saveProject;
 $("rstB").onclick=function(){if(!confirm("Reset the brief? Your edits will be lost."))return;S.brief=briefText();$("brief").value=S.brief;toast("Brief reset")};
-$("pdf").onclick=function(){var p=$("printArea");p.innerHTML="";var h=document.createElement("h1");h.textContent="BriefReady \u2013 Project Brief";var pre=document.createElement("pre");pre.textContent=$("brief").value;p.appendChild(h);p.appendChild(pre);toast("In the print window choose \u201CSave as PDF\u201D");setTimeout(function(){window.print()},700)};
 $("cpCk").onclick=function(){copy("DELIVERABLES CHECKLIST ("+$("pc").textContent+")\n"+ckText(),"Checklist")};
 $("cpQ").onclick=function(){copy("QUESTIONS FOR THE CLIENT\n"+qText(),"Questions")};
-$("cpAll").onclick=function(){copy($("brief").value+"\n\nDELIVERABLES CHECKLIST\n"+ckText()+"\n\nQUESTIONS FOR THE CLIENT\n"+qText(),"Full report")};
+$("cpAll").onclick=function(){copy(fullReportText(),"Full report")};
+
+$("expPdf").onclick=function(){handleExport("pdf")};
+$("expDocx").onclick=function(){handleExport("docx")};
+$("expCopy").onclick=function(){if(!S.text){toast("Analyse a request first");return}var ex=getExportData();copy(ex.body,ex.scope)};
+
 function addCk(){var v=$("nck").value.trim();if(!v){toast("Type a task first");return}S.ck.push({t:v,d:false});$("nck").value="";drawCk();toast("Task added")}
 function addQ(){var v=$("nq").value.trim();if(!v){toast("Type a question first");return}S.qs.push({p:$("nqp").value,q:v});$("nq").value="";drawQ();toast("Question added")}
 $("addCk").onclick=addCk;$("addQ").onclick=addQ;
-$("nck").addEventListener("keydown",function(e){if(e.key==="Enter")addCk()});$("nq").addEventListener("keydown",function(e){if(e.key==="Enter")addQ()});
-$("ck").addEventListener("input",function(e){var i=e.target.getAttribute("data-ct");if(i!==null)S.ck[+i].t=e.target.value});
+$("nck").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addCk()}});
+$("nq").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addQ()}});
+
+$("ck").addEventListener("input",function(e){var i=e.target.getAttribute("data-ct");if(i!==null){S.ck[+i].t=e.target.value;autoResize(e.target)}});
 $("ck").addEventListener("change",function(e){var i=e.target.getAttribute("data-ck");if(i!==null){S.ck[+i].d=e.target.checked;drawCk()}});
 $("ck").addEventListener("click",function(e){var i=e.target.getAttribute("data-cd");if(i!==null){S.ck.splice(+i,1);drawCk();toast("Task deleted")}});
-$("qs").addEventListener("input",function(e){var i=e.target.getAttribute("data-qt");if(i!==null)S.qs[+i].q=e.target.value});
+$("qs").addEventListener("input",function(e){var i=e.target.getAttribute("data-qt");if(i!==null){S.qs[+i].q=e.target.value;autoResize(e.target)}});
 $("qs").addEventListener("change",function(e){var i=e.target.getAttribute("data-qp");if(i!==null){S.qs[+i].p=e.target.value;drawQ()}});
 $("qs").addEventListener("click",function(e){var i=e.target.getAttribute("data-qd");if(i!==null){S.qs.splice(+i,1);drawQ();toast("Question deleted")}});
+
 $("genE").onclick=function(){if(!S.qs.length){toast("Add at least one question first");return}$("email").value=emailText();S.email=$("email").value;toast("Email generated. You can edit it.")};
 $("cpE").onclick=function(){if(!$("email").value.trim()){toast("Generate the email first");return}copy($("email").value,"Email")};
 $("mailE").onclick=function(){var t=$("email").value;if(!t.trim()){toast("Generate the email first");return}var m=t.match(/^Subject:\s*(.*)\n/),sub=m?m[1]:"Project questions",body=t.replace(/^Subject:.*\n\n?/,"");location.href="mailto:?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)};
+
+/* Compare Listeners */
+$("jumpCompare").onclick=function(){if(S.text){$("cmpOrig").value=S.text;countCmp()}go("compare")};
+$("cmpUseCurr").onclick=function(){if(!S.text){toast("Analyse a request first");return}$("cmpOrig").value=S.text;countCmp();toast("Current request loaded as Original")};
+$("cmpSample").onclick=function(){$("cmpOrig").value=CMP_EX.orig;$("cmpRev").value=CMP_EX.rev;countCmp();runCompare()};
+$("cmpGo").onclick=runCompare;
+$("cmpSwap").onclick=function(){var tmp=$("cmpOrig").value;$("cmpOrig").value=$("cmpRev").value;$("cmpRev").value=tmp;countCmp()};
+$("cmpClr").onclick=function(){$("cmpOrig").value="";$("cmpRev").value="";countCmp();$("cmpRes").hidden=true;showAlert("cmpMsg","");toast("Comparison cleared")};
+$("cmpSendRev").onclick=function(){var rv=$("cmpRev").value.trim();if(!rv){toast("Revised request is empty");return}$("inp").value=rv;count();go("analyse");run()};
+
+/* History Listeners */
 $("hist").addEventListener("click",function(e){
-var o=e.target.getAttribute("data-open"),d=e.target.getAttribute("data-del"),a=load();
-if(o!==null){var p=a.filter(function(x){return x.id===o})[0];if(!p)return;S=JSON.parse(JSON.stringify(p));$("inp").value=S.text;count();draw();go("res");toast("Project opened")}
-if(d!==null){if(!confirm("Delete this saved project?"))return;a=a.filter(function(x){return x.id!==d});if(store(a)){renderH();toast("Project deleted")}}});
+  var o=e.target.getAttribute("data-open"),d=e.target.getAttribute("data-del"),a=load();
+  if(o!==null){
+    var p=a.filter(function(x){return x.id===o})[0];if(!p)return;
+    S=JSON.parse(JSON.stringify(p));
+    if(!S.readiness)S.readiness=computeReadiness(S.text,S);
+    $("inp").value=S.text;count();draw();go("readiness");toast("Project opened");
+  }
+  if(d!==null){if(!confirm("Delete this saved project?"))return;a=a.filter(function(x){return x.id!==d});if(store(a)){renderH();toast("Project deleted")}}
+});
 $("clrH").onclick=function(){if(!load().length){toast("History is already empty");return}if(!confirm("Clear ALL saved projects? This cannot be undone."))return;if(store([])){renderH();toast("History cleared")}};
+
+/* Init */
+window.addEventListener("resize",function(){document.querySelectorAll(".auto-ta").forEach(autoResize)});
 var th=null;try{th=localStorage.getItem(TK)}catch(e){}
 setTheme(th||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
-count();renderH();
+count();countCmp();renderH();drawReadiness();checkApiHealth(false);
 </script>
 </body>
 </html>
