@@ -1,0 +1,26 @@
+{
+  "name": "briefready-commit-and-pray",
+  "version": "1.0.0",
+  "description": "Paste a vague client request and get an editable draft project brief. BriefReady separates what the client **confirmed** from what is **unclear** and what is **missing**, quotes the original request, and produces a deliverables checklist and the questions to put back to the client.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deepuroar/briefready-commit-and-pray.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Deepuroar/briefready-commit-and-pray/issues"
+  },
+  "homepage": "https://github.com/Deepuroar/briefready-commit-and-pray#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}

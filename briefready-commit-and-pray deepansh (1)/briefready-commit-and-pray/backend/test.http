@@ -1,0 +1,6 @@
+POST http://localhost:5001/api/analyze
+Content-Type: application/json
+
+{
+  "projectDescription": "I want a bakery website where customers can view cakes, order online and make payments."
+}
