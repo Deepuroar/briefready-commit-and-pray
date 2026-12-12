@@ -1,0 +1,8 @@
+Flask
+flask-cors
+python-dotenv
+requests
+reportlab
+python-docx
+gunicorn
+google-genai
