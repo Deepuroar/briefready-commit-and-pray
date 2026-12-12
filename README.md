@@ -1,80 +1,158 @@
-# BriefReady: Clarity Before Commitment
+# BriefReady
 
-Paste a vague client request and get an editable draft project brief. BriefReady separates what the client **confirmed** from what is **unclear** and what is **missing**, quotes the original request, and produces a deliverables checklist and the questions to put back to the client.
+**Clarity Before Commitment.** BriefReady turns a vague client request into a structured project brief, showing what is **confirmed**, what is **unclear** and what is **missing** before work starts.
 
-**CodeAstra India 2026, Round 2 (The Build)** | Team **Commit and Pray** | Dronacharya College of Engineering
+**Team:** Commit and Pray · Dronacharya College of Engineering  
+**Round:** 3 (Final Build)
 
-- **Live demo:**  https://deepuroar.github.io/briefready-commit-and-pray/
-- **Source code:** https://github.com/Deepuroar/briefready-commit-and-pray/
+| Link                | URL |
+| ------------------- | --- |
+| Live project        | https://deepuroar.github.io/briefready-commit-and-pray/ |
+| Source code         | https://github.com/Deepuroar/briefready-commit-and-pray/ |
 
 ## The problem
 
-Clients send requests like *"I want a modern website for my business. Make it simple and complete it ASAP."* Words such as "modern", "simple" and "ASAP" mean different things to different people, and deadlines, pages, content and the definition of done are never stated. Developers start work on guesses, which leads to rework and disagreements.
+Clients often don't know what to specify, so developers start work on guesses. BriefReady is for freelancers, small development teams, project managers and clients who want to agree on scope first.
 
-## How to use it
+## The three major improvements
 
-1. Open the live demo (no login, install or setup).
-2. Paste a client message, or click an example: **Website**, **Mobile app** or **Logo**.
-3. Click **Analyse request**.
-4. Read the results, then edit the brief, checklist and questions.
-5. Use the **Copy** buttons to copy each part, or **Copy everything**.
+### 1. Project Readiness Score
 
-## What it produces
+A weighted 100-point score with a note for each category.
 
-| Output | Description |
-|---|---|
-| Confirmed / Unclear / Missing counters | Live counts for the request |
-| Original request, marked | Confirmed phrases and vague wording highlighted in the client's own text |
-| How each sentence was heard | Every sentence tagged Clear, Partly clear, Vague or Too vague |
-| What we found | Three columns with the evidence quote or the reason for each item |
-| Draft project brief | Five sections, original request quoted, fully editable |
-| Deliverables checklist | Tick, edit, add and remove items |
-| Client questions | High / Med / Low priority, editable, quote the client's own words |
+| Category                     | Points |
+| ---------------------------- | ------ |
+| Scope and deliverables       | 25     |
+| Features and functionality   | 20     |
+| Deadline and budget          | 20     |
+| Content and responsibilities | 15     |
+| Target audience              | 10     |
+| Hosting and maintenance      | 10     |
 
-## Core rule: never present assumptions as facts
+80 and above is High readiness, 50 to 79 is Moderate, and below 50 is Low. The score measures how complete a request is, based on our rules. It does not predict project success.
 
-An item is only **Confirmed** if its exact phrase is found in the client's request, otherwise it is dropped. Anything not mentioned is listed as **Missing**, never guessed. Vague words are flagged, not interpreted.
+### 2. Request comparison
 
-## Technology
+Paste the original request and the client's follow-up to see what was **added**, **resolved**, **unchanged** and **still missing**, with the change in readiness score. Comparison runs in the browser.
 
-HTML5, CSS3 and plain JavaScript in a single file (`index.html`). No frameworks, libraries, backend, database or API. Everything runs in the browser, and nothing is stored or sent anywhere.
+### 3. PDF and DOCX export
 
-## NLP techniques used (rule-based)
+Export the full report, brief, checklist or questions.
 
-- Sentence segmentation and per-sentence classification
-- Regular-expression extraction of deliverables, quantities, deadlines, budgets, features, platforms, audience and content ownership
-- Lexicon-based detection of vague wording (13 word groups, such as style, time, cost, buzzwords, hedging)
-- Typo-tolerant matching using edit distance (Levenshtein)
-- Negation handling ("no login" is recorded as excluded)
-- Business-type detection (for example restaurant, school, clinic) to add context questions
-- Missing-decision checks across up to 13 topics, adapted for creative requests such as logos
+- **DOCX:** downloads directly. The page generates the file itself using a browser-based ZIP/XML generator.
+- **PDF:** downloads from the Flask backend when it is connected and available. Otherwise the browser's print dialog opens; choose **Save as PDF**.
 
-This is classical, rule-based NLP. It is **not** machine learning or an AI model.
+## Other improvements since Round 2
 
-## Code layout
+- Ten-section editable project brief (previously five).
+- Approximate amounts such as "around ₹50,000" are flagged as unclear.
+- Budget evidence is no longer cut off at a comma (`₹30,000` stays whole).
+- Long questions and tasks wrap instead of being hidden in one-line boxes.
+- Duplicate quote marks in evidence lines are fixed.
+- Checklist progress bar.
+- Editable clarification email, with copy and open-in-email-app buttons.
+- Project history saved in the browser.
+- Character and word counter, input guidance, light/dark toggle and mobile menu.
+- Flask-based AI backend developed and uploaded to the GitHub repository.
+- Backend connection through the frontend, with browser-based rule analysis available as a fallback if the backend is unavailable.
 
-Everything is in `index.html`, inside the `<script>` tag:
+## How to use
 
-- `R`, `VG`, `MISS`, `DOM`: the pattern tables, vague-word groups, missing-decision topics and business types
-- `analyse(text)`: the analysis pipeline
-- `briefText`, `ckText`, `qText`: build the brief, checklist and questions
-- `draw`, `drawCk`, `drawQ`, `marked`: render the results and highlighting
-- Event handlers at the end: editing, adding, deleting and copying
+1. Paste a client message, or choose a sample.
+2. Select **Analyse Request**.
+3. Review the Readiness Score and the Confirmed, Unclear and Missing items.
+4. Edit the brief, checklist and questions.
+5. Generate the clarification email, export the documents, or save the project.
+6. When the client replies, compare the two versions.
+7. Connect the Flask backend through the backend status button in the navigation bar to use the backend-supported analysis and PDF export functionality.
+
+## Run it locally
+
+No frontend installation or build step is needed. Open `index.html` in a modern browser.
+
+To serve it over HTTP instead:
+
+```bash
+python -m http.server 8000
+# then open http://localhost:8000
+```
+
+The Flask backend is maintained separately in the project repository. To use backend functionality locally, configure and run the backend and enter its URL through the frontend's backend status button.
+
+## Technical details
+
+| Part          | Implementation |
+| ------------- | -------------- |
+| Interface     | HTML5 and CSS3, responsive layout |
+| Frontend logic | Plain JavaScript, no frontend frameworks or libraries |
+| Frontend analysis fallback | Regular expressions and word lists (English) |
+| Backend        | Python and Flask |
+| AI analysis    | Flask-based AI backend connected to the frontend |
+| DOCX fallback | Small ZIP/XML generator written in JavaScript |
+| PDF export     | Backend-supported PDF export with browser print fallback |
+| Storage       | `localStorage` for history, theme and backend URL |
+
+**Flow:** input validation → backend/browser analysis → evidence check → readiness score → editable outputs → export.
+
+**Evidence rule:** a confirmed item must quote a phrase that exists in the client's request.
+
+### Optional backend
+
+BriefReady includes a Flask-based AI backend that has been developed and uploaded to the GitHub repository. The frontend can connect to this backend using the backend URL configured through the status button in the navigation bar.
+
+When the backend is connected and available, the frontend can send the project description for backend analysis and use the backend-supported export functionality. If the backend is unreachable, the application falls back to its browser-based rule analysis so that the core workflow remains usable.
+
+| Endpoint                | Purpose |
+| ----------------------- | ----------------------------------------- |
+| `GET /api/health`       | Checks whether the Flask backend is available |
+| `POST /api/analyze`     | Sends the project description for analysis using `{ "projectDescription": "..." }` |
+| `POST /api/export-pdf`  | Generates and returns a PDF using `{ "title", "brief" }` |
+| `POST /api/export-docx` | Backend DOCX export endpoint using `{ "title", "brief" }` |
+
+The backend is maintained separately from the frontend and is available in the project's GitHub repository. Configure the backend URL in the frontend before using backend-supported features.
+
+**Data handling:** Without a backend connection, request text is processed in the browser using the built-in rules. When the backend is connected, the request text is sent to the Flask backend for processing.
+
+## Testing notes
+
+Run on 12 December 2026 with a script-driven headless Chromium browser, opening the HTML file directly with **no backend**. These results verify the browser-based workflow and fallback functionality; they do not represent backend integration test results.
+
+| Test                                          | Result |
+| --------------------------------------------- | --------------------------------------------------------- |
+| Vague website sample                          | Pass: 1 confirmed, 4 unclear, 9 missing; score 26         |
+| Mobile app sample                             | Pass: 7 confirmed, 3 unclear, 6 missing; score 68         |
+| Logo sample                                   | Pass: asks about formats, not pages; score 38             |
+| Deadline and budget detection                 | Pass: full phrases captured                               |
+| Empty and very short input                    | Pass: rejected with a message                             |
+| Meaningless text                              | Pass: nothing confirmed; score 0                          |
+| Sample comparison                             | Pass: score 26 → 81                                       |
+| Add and delete checklist items and questions  | Pass                                                      |
+| Copy brief, checklist, questions, full report | Pass                                                      |
+| DOCX download (browser fallback)              | Pass: file opens with a DOCX library                      |
+| PDF fallback                                  | Pass: print dialog is requested (saved PDF not inspected) |
+| Email generation                              | Pass                                                      |
+| Save, reload and reopen a project             | Pass                                                      |
+| 360 px and 768 px widths                      | Pass: no horizontal scrolling                             |
 
 ## Known limitations
 
-- English only
-- Rule-based, so it cannot understand meaning; a vague idea phrased in words outside its lists may be missed
-- The missing-decision questions come from a fixed set of topics
-- Nothing is saved; refreshing the page clears the results
+- **Repeated mentions can be over-flagged.** In "I need a website with login. The login must use email.", the second sentence is marked too vague.
+- Browser fallback rules match words and patterns, not meaning.
+- English only.
+- History stays in one browser and is not synced.
+- Backend-supported features depend on the Flask server being available and correctly configured.
 
-## Planned for Round 3
+## Changes from the original plan
 
-1. **AI layer with a Flask backend:** a language model reads the request and writes questions specific to it, validated against a fixed JSON format and the exact-quote check, with the current rules as fallback.
-2. **Request comparison:** compare an updated client message with the first one to show what is new, resolved or still open.
-3. **Readiness score and export:** a project readiness score with reasons, and PDF and DOCX export of the brief, checklist and questions.
+| Original plan                             | What we built                                      | Why                                                             |
+| ----------------------------------------- | -------------------------------------------------- | --------------------------------------------------------------- |
+| Flask and NLP/AI analysis (Round 1)       | Flask-based AI backend with browser rule fallback | Provides backend-supported analysis while keeping the core workflow usable without a server |
+| Five-section brief (Round 2)              | Ten-section brief                                  | Covers timeline, budget, responsibilities and pending decisions |
+| PDF and DOCX export (deferred in Round 2) | Added, with browser and backend-supported functionality | Makes briefs easy to share |
 
-## Team
+## Team contributions
 
-- **Deepansh** (Team Leader): frontend and requirement analysis
-- **Dharna**: backend and testing
+| Member                 | Role                              | Round 3 contributions |
+| ---------------------- | --------------------------------- | --------------------- |
+| Deepansh (Team Leader) | Frontend and requirement analysis | Frontend development, requirement analysis and integration of the backend with the application |
+| Dharna                 | Backend and testing               | Flask AI backend development and testing |
