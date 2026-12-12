@@ -7,7 +7,7 @@
 
 | Link                | URL |
 | ------------------- | --- |
-| Live project        | https://deepuroar.github.io/briefready-commit-and-pray/ |
+| Live project        | https://github.com/Deepuroar/briefready-commit-and-pray/blob/main/index.html |
 | Source code         | https://github.com/Deepuroar/briefready-commit-and-pray/ |
 
 ## The problem
