@@ -921,15 +921,17 @@ var MEAN={
   content:"The client says they will provide material. Confirm what and by when."
 };
 
+
 function getApiBase(){
   try{
     var saved=localStorage.getItem(AK);
     if(saved!==null&&saved!=="")return saved.replace(/\/+$/,"");
   }catch(e){}
-  if(location.protocol==="file:"||location.port==="5500"||location.port==="5501")return"http://127.0.0.1:5001";
-  if(/github\.io$/i.test(location.hostname))return"";
-  return"";
+  if(location.protocol==="file:"||location.port==="5500"||location.port==="5501")return "http://127.0.0.1:5001";
+  if(/github\.io$/i.test(location.hostname))return "https://briefready-commit-and-pray-production.up.railway.app";
+  return "https://briefready-commit-and-pray-production.up.railway.app";
 }
+
 
 function setApiStatus(state,text){
   var dot=$("apiDot"),lbl=$("apiTxt");
