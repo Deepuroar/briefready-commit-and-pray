@@ -926,9 +926,7 @@ function getApiBase(){
     var saved=localStorage.getItem(AK);
     if(saved!==null&&saved!=="")return saved.replace(/\/+$/,"");
   }catch(e){}
-  if(location.protocol==="file:"||location.port==="5500"||location.port==="5501")return"http://127.0.0.1:5001";
-  if(/github\.io$/i.test(location.hostname))return"https://briefready-commit-and-pray.onrender.com";
-  return"";
+  return"https://briefready-commit-and-pray.onrender.com";
 }
 
 function setApiStatus(state,text){
@@ -952,7 +950,7 @@ function checkApiHealth(manual){
     if(manual)toast("No Flask URL set; running browser fallback");
     return Promise.resolve(false);
   }
-  return fetchTimeout((base||"")+"/api/health",{method:"GET"},2000).then(function(r){
+  return fetchTimeout((base||"")+"/api/health",{method:"GET"},60000).then(function(r){
     if(!r.ok)throw new Error("HTTP "+r.status);
     return r.json().catch(function(){return{ok:true}});
   }).then(function(d){
@@ -1034,7 +1032,7 @@ function apiAnalyze(T){
   }
   return fetchTimeout((base||"")+"/api/analyze",{
     method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({projectDescription:T})
-  },15000).then(function(r){
+  },90000).then(function(r){
     if(r.status===400||r.status===422){
       return r.json().catch(function(){return null}).then(function(err){
         if(err&&(err.error||err.message)){var e=new Error(err.error||err.message);e.isValidation=true;throw e;}
